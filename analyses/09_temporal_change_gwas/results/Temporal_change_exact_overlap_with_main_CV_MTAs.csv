@@ -1,0 +1,7 @@
+"Environment","Interval","Start_day","End_day","RS","Chromosome","Position","Methods","Number_of_methods","Mean_effect","Mean_LOD","Original_day","Original_environment","Original_effect"
+"Control","15-28 DAS",15,28,"67804085",2,24533162,"mrMLM",1,0.0717,3.1552,28,"Control",0.0324333333333333
+"Control","15-28 DAS",15,28,"233426546",7,21094639,"mrMLM",1,-0.1391,3.0401,15,"Control",0.1009
+"Control","28-45 DAS",28,45,"267794104",8,25764576,"FASTmrEMMA; FASTmrMLM; ISIS EM-BLASSO; mrMLM; pLARmEB",5,-0.06952,4.79218,28,"Control",0.04135
+"Fe-deficiency","28-45 DAS",28,45,"363300623",12,17586960,"FASTmrMLM; ISIS EM-BLASSO",2,-0.04755,3.8648,45,"Fe-deficiency",-0.0311
+"Control","15-45 DAS",15,45,"233426546",7,21094639,"mrMLM",1,-0.1126,4.5039,15,"Control",0.1009
+"Control","15-45 DAS",15,45,"271384775",9,912225,"mrMLM",1,0.1226,3.4994,15,"Control",-0.0972

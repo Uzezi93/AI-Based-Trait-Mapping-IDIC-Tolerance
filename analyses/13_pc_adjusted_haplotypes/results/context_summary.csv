@@ -1,0 +1,17 @@
+context_ID,phenotyping_method,day_DAS,environment,Completed,No analysis-ready haplotype table,Fewer than two retained haplotypes,nominal_P_below_0.05,BH_within_context_below_0.05
+Day_15_Control_CV,CV,15,Control,4,1,0,2,2
+Day_15_Control_FVR,FVR,15,Control,6,3,0,0,0
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,7,1,0,0,0
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,10,2,0,3,1
+Day_28_Control_CC,CC,28,Control,12,0,0,6,5
+Day_28_Control_CV,CV,28,Control,9,1,0,1,0
+Day_28_Control_FVR,FVR,28,Control,3,0,0,0,0
+Day_28_Fe_deficiency_CC,CC,28,Fe-deficiency,3,0,0,0,0
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,16,1,0,2,0
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,9,5,0,1,0
+Day_45_Control_CC,CC,45,Control,13,4,0,0,0
+Day_45_Control_CV,CV,45,Control,3,2,0,0,0
+Day_45_Control_FVR,FVR,45,Control,14,4,1,4,0
+Day_45_Fe_deficiency_CC,CC,45,Fe-deficiency,3,0,0,2,2
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,11,2,0,4,0
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,16,9,0,4,0

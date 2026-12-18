@@ -1,0 +1,7 @@
+gene_set,input_genes,mapped_genes,unmapped_genes,mapping_percent
+Day15_Control,250,249,1,99.6
+Day15_Fe_deficiency,185,184,1,99.5
+Day28_Control,248,243,5,98
+Day28_Fe_deficiency,405,405,0,100
+Day45_Control,523,518,5,99
+Day45_Fe_deficiency,526,520,6,98.9

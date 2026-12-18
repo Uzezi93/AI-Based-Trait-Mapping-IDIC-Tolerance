@@ -1,0 +1,11 @@
+score_type,gene_set,interval,environment,input_genes,mapped_genes,unmapped_genes,mapping_percent
+Unweighted CV change,Unweighted_15to28_Control,15-28 DAS,Control,41,41,0,100
+Unweighted CV change,Unweighted_15to28_Fe_deficiency,15-28 DAS,Fe-deficiency,96,96,0,100
+Unweighted CV change,Unweighted_15to45_Fe_deficiency,15-45 DAS,Fe-deficiency,288,287,1,99.7
+Unweighted CV change,Unweighted_28to45_Control,28-45 DAS,Control,105,103,2,98.1
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,271,267,4,98.5
+Weighted CV change,Weighted_15to28_Control,15-28 DAS,Control,109,109,0,100
+Weighted CV change,Weighted_15to28_Fe_deficiency,15-28 DAS,Fe-deficiency,57,57,0,100
+Weighted CV change,Weighted_15to45_Control,15-45 DAS,Control,92,90,2,97.8
+Weighted CV change,Weighted_15to45_Fe_deficiency,15-45 DAS,Fe-deficiency,322,322,0,100
+Weighted CV change,Weighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,80,80,0,100

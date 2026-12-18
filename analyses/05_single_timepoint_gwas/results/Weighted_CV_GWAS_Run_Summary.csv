@@ -1,0 +1,7 @@
+Run,Day,Condition,Environment,Weighted_mean_rows,Ungenotyped_checks_excluded,Final_accessions,Marker_count,Missing_genotypes_imputed,Status,MTAs,Message
+Day_15_Control,15,Control,Control,414,42,372,5302,82651,Completed,2,
+Day_15_Treatment,15,Treatment,Fe-deficiency,413,41,372,5302,82651,Completed,7,
+Day_28_Control,28,Control,Control,418,46,372,5302,82651,Completed,4,
+Day_28_Treatment,28,Treatment,Fe-deficiency,468,96,372,5302,82651,Completed,3,
+Day_45_Control,45,Control,Control,414,42,372,5302,82651,Completed,2,
+Day_45_Treatment,45,Treatment,Fe-deficiency,485,113,372,5302,82651,Completed,4,

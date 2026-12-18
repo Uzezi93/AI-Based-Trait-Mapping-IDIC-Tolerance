@@ -1,0 +1,7 @@
+"Environment","Interval","Start_day","End_day","Run","Unique_MTAs","Multi_model_MTAs"
+"Control","15-28 DAS",15,28,"Weighted_CV_change_15_to_28_Control",4,2
+"Fe-deficiency","15-28 DAS",15,28,"Weighted_CV_change_15_to_28_Fe_deficiency",8,1
+"Control","28-45 DAS",28,45,"Weighted_CV_change_28_to_45_Control",10,0
+"Fe-deficiency","28-45 DAS",28,45,"Weighted_CV_change_28_to_45_Fe_deficiency",9,2
+"Control","15-45 DAS",15,45,"Weighted_CV_change_15_to_45_Control",3,2
+"Fe-deficiency","15-45 DAS",15,45,"Weighted_CV_change_15_to_45_Fe_deficiency",7,6

@@ -1,0 +1,176 @@
+context_ID,phenotyping_method,day_DAS,environment,analysis_ID,MSU_ID,RAP_ID,status,n,haplotypes
+Day_45_Control_CC,CC,45,Control,LOC_Os01g04990,LOC_Os01g04990,Os01g0143100,No analysis-ready haplotype table,NA,NA
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05010,LOC_Os01g05010,Os01g0143300,Completed,316,3
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05020,LOC_Os01g05020,Os01g0143400,Completed,276,7
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05050,LOC_Os01g05050,Os01g0143700,Completed,317,6
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05060,LOC_Os01g05060,Os01g0143800,Completed,368,2
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05080,LOC_Os01g05080,Os01g0144100,Completed,365,2
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05090,LOC_Os01g05090,Os01g0144200,Completed,295,6
+Day_45_Control_CC,CC,45,Control,LOC_Os01g05120,LOC_Os01g05120,Os01g0144500,Completed,239,6
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72240,LOC_Os01g72240,Os01g0951200,Completed,365,2
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72250,LOC_Os01g72250,Os01g0951400,Completed,338,4
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72260,LOC_Os01g72260,Os01g0951500,Completed,331,4
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72280,LOC_Os01g72280,Os01g0951800,No analysis-ready haplotype table,NA,NA
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72290,LOC_Os01g72290,Os01g0952000,Completed,325,9
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72300,LOC_Os01g72300,Os01g0952100,Completed,368,2
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72310,LOC_Os01g72310,Os01g0952200,Completed,307,9
+Day_15_Fe_deficiency_CV,CV,15,Fe-deficiency,LOC_Os01g72320,LOC_Os01g72320,Os01g0952300,Completed,329,5
+Day_45_Control_CC,CC,45,Control,LOC_Os02g02380,LOC_Os02g02380,Os02g0114900,Completed,367,2
+Day_45_Control_CC,CC,45,Control,LOC_Os02g02390,LOC_Os02g02390,Os02g0115600,Completed,311,8
+Day_45_Control_CC,CC,45,Control,LOC_Os02g02400,LOC_Os02g02400,Os02g0115700,No analysis-ready haplotype table,NA,NA
+Day_45_Control_CC,CC,45,Control,LOC_Os02g02410,LOC_Os02g02410,Os02g0115900,No analysis-ready haplotype table,NA,NA
+Day_28_Control_CV,CV,28,Control,LOC_Os02g40440,LOC_Os02g40440,Os02g0617400,Completed,353,4
+Day_28_Control_CV,CV,28,Control,LOC_Os02g40450,LOC_Os02g40450,Os02g0617500,Completed,273,18
+Day_28_Control_CV,CV,28,Control,LOC_Os02g40454,LOC_Os02g40454,Os02g0617600,Completed,349,9
+Day_28_Control_CV,CV,28,Control,LOC_Os02g40460,LOC_Os02g40460,Os02g0617700,Completed,343,9
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os02g47744,LOC_Os02g47744,Os02g0706400,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os02g47760,LOC_Os02g47760,Os02g0706500,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os02g47770,LOC_Os02g47770,Os02g0706600,Completed,344,3
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os02g47780,LOC_Os02g47780,Os02g0706900,Completed,359,2
+Day_15_Control_CV,CV,15,Control,LOC_Os02g55830,LOC_Os02g55830,Os02g0801700,Completed,321,2
+Day_15_Control_CV,CV,15,Control,LOC_Os02g55870,LOC_Os02g55870,Os02g0802200,Completed,342,4
+Day_15_Control_CV,CV,15,Control,LOC_Os02g55880,LOC_Os02g55880,Os02g0802400,Completed,370,2
+Day_15_Control_CV,CV,15,Control,LOC_Os02g55890,LOC_Os02g55890,Os02g0802500,Completed,367,2
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os03g46490,LOC_Os03g46490,Os03g0667800,Completed,363,2
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os03g46510,LOC_Os03g46510,Os03g0668000,Completed,372,2
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os03g46530,LOC_Os03g46530,Os03g0668100,Completed,358,4
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os03g46550,LOC_Os03g46550,Os03g0668300,Completed,348,5
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os03g46560,LOC_Os03g46560,Os03g0668400,Completed,362,3
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01280,LOC_Os04g01280,Os04g0103100,Completed,337,6
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01290,LOC_Os04g01290,Os04g0103200,Completed,324,8
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01300,LOC_Os04g01300,Os04g0103300,Completed,359,4
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01310,LOC_Os04g01310,Os04g0103500,Completed,331,10
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01320,LOC_Os04g01320,Os04g0103700,Completed,326,10
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os04g01354,LOC_Os04g01354,Os04g0103900,Completed,361,3
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g27830,LOC_Os04g27830,Os04g0345800,Completed,341,5
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g27850,LOC_Os04g27850,Os04g0346000,Completed,347,4
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g27860,LOC_Os04g27860,Os04g0346100,Completed,362,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os04g38530,LOC_Os04g38530,Os04g0458300,Completed,338,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os04g38540,LOC_Os04g38540,Os04g0458600,Completed,351,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os04g38550,LOC_Os04g38550,Os04g0458800,Completed,346,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os04g38560,LOC_Os04g38560,Os04g0458900,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os04g38570,LOC_Os04g38570,Os04g0459000,No analysis-ready haplotype table,NA,NA
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g38950,LOC_Os04g38950,Os04g0463500,Completed,330,3
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g38960,LOC_Os04g38960,Os04g0463600,Completed,368,2
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g38970,LOC_Os04g38970,Os04g0463700,Completed,348,2
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g38980,LOC_Os04g38980,Os04g0463800,Completed,287,4
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g39010,LOC_Os04g39010,Os04g0464100,No analysis-ready haplotype table,NA,NA
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g39020,LOC_Os04g39020,Os04g0464200,Completed,334,4
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g39030,LOC_Os04g39030,Os04g0464400,Completed,300,4
+Day_45_Control_FVR,FVR,45,Control,LOC_Os04g39040,LOC_Os04g39040,Os04g0464500,Completed,323,4
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50790,LOC_Os04g50790,Os04g0594400,Completed,343,4
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50800,LOC_Os04g50800,Os04g0594500,Completed,323,5
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50810,LOC_Os04g50810,Os04g0594700,Completed,361,3
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50820,LOC_Os04g50820,Os04g0594800,Completed,335,6
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50850,LOC_Os04g50850,Os04g0596200,Completed,345,4
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50860,LOC_Os04g50860,Os04g0596300,No analysis-ready haplotype table,NA,NA
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50864,LOC_Os04g50864,Os04g0596400,Completed,355,3
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,LOC_Os04g50870,LOC_Os04g50870,Os04g0596500,Completed,331,4
+Day_45_Control_FVR,FVR,45,Control,LOC_Os05g10310,LOC_Os05g10310,Os05g0191500,No analysis-ready haplotype table,NA,NA
+Day_45_Control_FVR,FVR,45,Control,LOC_Os05g10330,LOC_Os05g10330,Os05g0191700,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os05g23850,LOC_Os05g23850,Os05g0304200,Completed,361,2
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os05g23860,LOC_Os05g23860,Os05g0304400,Completed,371,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os05g37820,LOC_Os05g37820,Os05g0451100,Completed,371,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os05g37880,LOC_Os05g37880,Os05g0451900,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os05g37884,LOC_Os05g37884,Os05g0452600,No analysis-ready haplotype table,NA,NA
+Day_15_Control_FVR,FVR,15,Control,LOC_Os06g03380,LOC_Os06g03380,Os06g0124300,Completed,312,12
+Day_45_Control_CC,CC,45,Control,LOC_Os06g48850,LOC_Os06g48850,Os06g0701900,Completed,353,3
+Day_45_Control_CC,CC,45,Control,LOC_Os06g48860,LOC_Os06g48860,Os06g0702000,Completed,364,3
+Day_45_Control_CC,CC,45,Control,LOC_Os06g48870,LOC_Os06g48870,Os06g0702100,Completed,345,5
+Day_45_Control_FVR,FVR,45,Control,LOC_Os07g07170,LOC_Os07g07170,Os07g0165900,Completed,339,2
+Day_28_Fe_deficiency_CC,CC,28,Fe-deficiency,LOC_Os07g22770,LOC_Os07g22770,Os07g0410700,Completed,352,2
+Day_28_Fe_deficiency_CC,CC,28,Fe-deficiency,LOC_Os07g22840,LOC_Os07g22840,Os07g0411200,Completed,368,2
+Day_28_Fe_deficiency_CC,CC,28,Fe-deficiency,LOC_Os07g22850,LOC_Os07g22850,Os07g0411300,Completed,332,5
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os08g10320,LOC_Os08g10320,Os08g0203600,Completed,173,6
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os08g10330,LOC_Os08g10330,Os08g0203700,Completed,282,11
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os08g10340,LOC_Os08g10340,Os08g0203800,Completed,228,8
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os08g10350,LOC_Os08g10350,Os08g0203900,Completed,337,4
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os08g28870,LOC_Os08g28870,Os08g0376300,Completed,288,14
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os08g28880,LOC_Os08g28880,Os08g0376500,Completed,311,6
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os08g28890,LOC_Os08g28890,Os08g0376600,Completed,219,4
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os08g28900,LOC_Os08g28900,Os08g0376700,Completed,319,9
+Day_15_Control_FVR,FVR,15,Control,LOC_Os08g30100,LOC_Os08g30100,Os08g0390700,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os08g32690,LOC_Os08g32690,Os08g0422600,Completed,364,2
+Day_28_Control_CC,CC,28,Control,LOC_Os08g40650,LOC_Os08g40650,Os08g0518400,Completed,314,6
+Day_28_Control_CV,CV,28,Control,LOC_Os08g40650,LOC_Os08g40650,Os08g0518400,Completed,314,6
+Day_28_Control_CC,CC,28,Control,LOC_Os08g40680,LOC_Os08g40680,Os08g0518800,Completed,339,3
+Day_28_Control_CV,CV,28,Control,LOC_Os08g40680,LOC_Os08g40680,Os08g0518800,Completed,339,3
+Day_28_Control_CC,CC,28,Control,LOC_Os08g40690,LOC_Os08g40690,Os08g0518900,Completed,368,2
+Day_28_Control_CV,CV,28,Control,LOC_Os08g40690,LOC_Os08g40690,Os08g0518900,Completed,368,2
+Day_28_Control_CC,CC,28,Control,LOC_Os08g40720,LOC_Os08g40720,Os08g0519100,Completed,362,2
+Day_28_Control_CV,CV,28,Control,LOC_Os08g40720,LOC_Os08g40720,Os08g0519100,Completed,362,2
+Day_28_Control_CC,CC,28,Control,LOC_Os08g40740,LOC_Os08g40740,Os08g0519300,Completed,359,3
+Day_28_Control_CV,CV,28,Control,LOC_Os08g40740,LOC_Os08g40740,Os08g0519300,Completed,359,3
+Day_28_Control_FVR,FVR,28,Control,LOC_Os09g27140,LOC_Os09g27140,Os09g0443500,Completed,346,4
+Day_28_Control_FVR,FVR,28,Control,LOC_Os09g27210,LOC_Os09g27210,Os09g0444200,Completed,360,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os09g38390,LOC_Os09g38390,Os09g0556200,Completed,360,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os09g38400,LOC_Os09g38400,Os09g0556300,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os09g38410,LOC_Os09g38410,Os09g0556400,Completed,368,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os09g38420,LOC_Os09g38420,Os09g0556500,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os09g38440,LOC_Os09g38440,Os09g0556700,Completed,354,3
+Day_45_Fe_deficiency_CC,CC,45,Fe-deficiency,LOC_Os10g06760,LOC_Os10g06760,Os10g0155800,Completed,213,8
+Day_45_Fe_deficiency_CC,CC,45,Fe-deficiency,LOC_Os10g06770,LOC_Os10g06770,Os10g0155900,Completed,334,5
+Day_45_Fe_deficiency_CC,CC,45,Fe-deficiency,LOC_Os10g06800,LOC_Os10g06800,Os10g0156200,Completed,303,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os10g24020,LOC_Os10g24020,Os10g0381800,Completed,336,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os10g24050,LOC_Os10g24050,Os10g0382100,Completed,273,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os10g24070,LOC_Os10g24070,Os10g0382300,Completed,318,4
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06130,LOC_Os11g06130,Os11g0160100,Completed,341,5
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06140,LOC_Os11g06140,Os11g0160300,Completed,371,2
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06170,LOC_Os11g06170,Os11g0160500,No analysis-ready haplotype table,NA,NA
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06180__Os11g0160550,LOC_Os11g06180,Os11g0160550,Completed,356,3
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06180__Os11g0160600,LOC_Os11g06180,Os11g0160600,No analysis-ready haplotype table,NA,NA
+Day_15_Control_FVR,FVR,15,Control,LOC_Os11g06190,LOC_Os11g06190,Os11g0160700,Completed,355,3
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os11g09990,LOC_Os11g09990,Os11g0206200,Completed,343,5
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os11g10000,LOC_Os11g10000,Os11g0206400,Completed,350,4
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os11g10040,LOC_Os11g10040,Os11g0206600,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os11g10050,LOC_Os11g10050,Os11g0206700,Completed,333,6
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,LOC_Os11g10060,LOC_Os11g10060,Os11g0207000,Completed,337,6
+Day_28_Control_CC,CC,28,Control,LOC_Os11g19100,LOC_Os11g19100,Os11g0296500,Completed,344,6
+Day_28_Control_CC,CC,28,Control,LOC_Os11g19130,LOC_Os11g19130,Os11g0296800,Completed,335,7
+Day_28_Control_CC,CC,28,Control,LOC_Os11g19140,LOC_Os11g19140,Os11g0296900,Completed,355,5
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os11g28350,LOC_Os11g28350,Os11g0473100,Completed,357,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os11g28360,LOC_Os11g28360,Os11g0473200,Completed,366,3
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os11g28365,LOC_Os11g28365,Os11g0473350,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os11g28410__Os11g0473832,LOC_Os11g28410,Os11g0473832,Completed,204,7
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,LOC_Os11g28410__Os11g0474000,LOC_Os11g28410,Os11g0474000,No analysis-ready haplotype table,NA,NA
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41820,LOC_Os11g41820,Os11g0636900,Completed,339,6
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41830,LOC_Os11g41830,Os11g0637000,Completed,303,7
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41840,LOC_Os11g41840,Os11g0637100,Completed,291,9
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41850,LOC_Os11g41850,Os11g0637200,Completed,334,5
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41870,LOC_Os11g41870,Os11g0637400,Completed,342,5
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41875,LOC_Os11g41875,Os11g0637501,Fewer than two retained haplotypes,371,1
+Day_45_Control_FVR,FVR,45,Control,LOC_Os11g41880,LOC_Os11g41880,Os11g0637600,Completed,336,6
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os11g42480,LOC_Os11g42480,Os11g0644500,Completed,315,9
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os11g42500,LOC_Os11g42500,Os11g0644700,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,LOC_Os11g42510,LOC_Os11g42510,Os11g0644800,Completed,262,11
+Day_45_Control_CV,CV,45,Control,LOC_Os11g46200,LOC_Os11g46200,Os11g0688832,Completed,161,6
+Day_45_Control_CV,CV,45,Control,LOC_Os11g46210,LOC_Os11g46210,Os11g0689100,Completed,166,7
+Day_45_Control_CV,CV,45,Control,LOC_Os11g46230,LOC_Os11g46230,Os11g0689300,Completed,302,16
+Day_45_Control_CV,CV,45,Control,LOC_Os11g46240,LOC_Os11g46240,Os11g0689400,No analysis-ready haplotype table,NA,NA
+Day_45_Control_CV,CV,45,Control,LOC_Os11g46300,LOC_Os11g46300,Os11g0689800,No analysis-ready haplotype table,NA,NA
+Day_28_Control_CC,CC,28,Control,LOC_Os12g17030,LOC_Os12g17030,Os12g0269700,Completed,354,2
+Day_28_Control_CC,CC,28,Control,LOC_Os12g17070,LOC_Os12g17070,Os12g0270100,Completed,325,5
+Day_28_Control_CC,CC,28,Control,LOC_Os12g17080,LOC_Os12g17080,Os12g0270200,Completed,337,5
+Day_28_Control_CC,CC,28,Control,LOC_Os12g17090,LOC_Os12g17090,Os12g0270300,Completed,250,8
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os12g29620,LOC_Os12g29620,Os12g0480800,Completed,300,16
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os12g29650,LOC_Os12g29650,Os12g0481000,Completed,204,10
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os12g29660,LOC_Os12g29660,Os12g0481100,Completed,299,11
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os12g36100,LOC_Os12g36100,Os12g0547500,Completed,214,9
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,LOC_Os12g36110,LOC_Os12g36110,Os12g0547600,Completed,233,8
+Day_45_Control_CC,CC,45,Control,Os01g0144340,,Os01g0144340,Completed,296,2
+Day_45_Control_CC,CC,45,Control,Os02g0115950,,Os02g0115950,No analysis-ready haplotype table,NA,NA
+Day_28_Control_CV,CV,28,Control,Os02g0617550,,Os02g0617550,No analysis-ready haplotype table,NA,NA
+Day_15_Control_CV,CV,15,Control,Os02g0802650,,Os02g0802650,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,Os04g0103351,,Os04g0103351,Completed,359,2
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,Os04g0458200,LOC_Os04g38520;LOC_Os04g38525,Os04g0458200,Completed,366,3
+Day_15_Fe_deficiency_FVR,FVR,15,Fe-deficiency,Os04g0596350,,Os04g0596350,No analysis-ready haplotype table,NA,NA
+Day_45_Control_FVR,FVR,45,Control,Os05g0191800,,Os05g0191800,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,Os08g0255500,LOC_Os08g15590;LOC_Os08g15600,Os08g0255500,No analysis-ready haplotype table,NA,NA
+Day_45_Fe_deficiency_CV,CV,45,Fe-deficiency,Os08g0376900,,Os08g0376900,No analysis-ready haplotype table,NA,NA
+Day_15_Control_FVR,FVR,15,Control,Os08g0391700,LOC_Os08g30150;LOC_Os08g30170,Os08g0391700,Completed,218,10
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,Os09g0308500,,Os09g0308500,Completed,299,6
+Day_28_Control_FVR,FVR,28,Control,Os09g0444100,LOC_Os09g27190;LOC_Os09g27200,Os09g0444100,Completed,354,4
+Day_45_Fe_deficiency_FVR,FVR,45,Fe-deficiency,Os09g0557250,,Os09g0557250,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_CV,CV,28,Fe-deficiency,Os11g0206300,,Os11g0206300,Completed,322,8
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,Os11g0507833,,Os11g0507833,No analysis-ready haplotype table,NA,NA
+Day_28_Fe_deficiency_FVR,FVR,28,Fe-deficiency,Os12g0547401,,Os12g0547401,No analysis-ready haplotype table,NA,NA

@@ -1,0 +1,10 @@
+score_type,gene_set,interval,environment,RAP_gene_ID
+Unweighted CV change,Unweighted_15to45_Fe_deficiency,15-45 DAS,Fe-deficiency,Os04g0621300
+Unweighted CV change,Unweighted_28to45_Control,28-45 DAS,Control,Os06g0499400
+Unweighted CV change,Unweighted_28to45_Control,28-45 DAS,Control,Os08g0520800
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,Os04g0549500
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,Os11g0637400
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,Os12g0477000
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,Os12g0477100
+Weighted CV change,Weighted_15to45_Control,15-45 DAS,Control,Os07g0131200
+Weighted CV change,Weighted_15to45_Control,15-45 DAS,Control,Os07g0132000

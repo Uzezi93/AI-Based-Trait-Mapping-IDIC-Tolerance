@@ -1,0 +1,23 @@
+Trait,Timepoint,Environment,Condition,Methods,Number_of_methods,RS,Chromosome,Marker_position,QTN_effect,LOD_score
+Weighted_CV_Score,Day_15,Control,Control,pLARmEB,1,39220480,1,39220480,-0.0261,3.4436
+Weighted_CV_Score,Day_15,Control,Control,"FASTmrMLM, mrMLM, pLARmEB",3,155897951,5,4773265,-0.0644,4.3718
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,ISIS EM-BLASSO,1,51651255,2,8380332,0.0294,3.589
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,"ISIS EM-BLASSO, mrMLM, pLARmEB",3,71210196,2,27939273,-0.04,3.6054
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,"FASTmrMLM, mrMLM, pLARmEB",3,195621969,6,14538849,0.024,3.5907
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,"FASTmrMLM, mrMLM, pLARmEB",3,238666649,7,26334742,-0.0289,4.2422
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,pLARmEB,1,303514888,10,10029618,-0.0191,3.4581
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,"FASTmrEMMA, FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",5,359576420,12,13862757,-0.0375,4.2123
+Weighted_CV_Score,Day_15,Fe-deficiency,Treatment,"FASTmrMLM, pLARmEB",2,360890832,12,15177169,-0.0314,3.4712
+Weighted_CV_Score,Day_28,Control,Control,"FASTmrEMMA, FASTmrMLM, mrMLM, pLARmEB",4,67824023,2,24553100,0.0383,3.9099
+Weighted_CV_Score,Day_28,Control,Control,ISIS EM-BLASSO,1,252745155,8,10715627,0.0193,3.088
+Weighted_CV_Score,Day_28,Control,Control,mrMLM,1,259567303,8,17537775,-0.0371,3.04
+Weighted_CV_Score,Day_28,Control,Control,"FASTmrEMMA, FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",5,267794104,8,25764576,0.0306,4.809
+Weighted_CV_Score,Day_28,Fe-deficiency,Treatment,"FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",4,4668106,1,4668106,-0.0289,3.2207
+Weighted_CV_Score,Day_28,Fe-deficiency,Treatment,FASTmrEMMA,1,99895676,3,20687503,0.0431,3.1185
+Weighted_CV_Score,Day_28,Fe-deficiency,Treatment,"FASTmrMLM, pLARmEB",2,248092011,8,6062483,-0.0207,3.4153
+Weighted_CV_Score,Day_45,Control,Control,"FASTmrMLM, mrMLM, pLARmEB",3,6179521,1,6179521,-0.0323,3.4179
+Weighted_CV_Score,Day_45,Control,Control,"FASTmrEMMA, FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",5,322445819,11,5753262,0.023,3.7598
+Weighted_CV_Score,Day_45,Fe-deficiency,Treatment,"FASTmrEMMA, FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",5,72368716,2,29097793,-0.0276,3.8797
+Weighted_CV_Score,Day_45,Fe-deficiency,Treatment,"FASTmrMLM, ISIS EM-BLASSO, mrMLM, pLARmEB",4,209331407,6,28248287,-0.0254,3.1704
+Weighted_CV_Score,Day_45,Fe-deficiency,Treatment,"ISIS EM-BLASSO, mrMLM",2,260655037,8,18625509,-0.0314,3.167
+Weighted_CV_Score,Day_45,Fe-deficiency,Treatment,"ISIS EM-BLASSO, mrMLM",2,286999874,9,16527324,-0.0208,3.0205

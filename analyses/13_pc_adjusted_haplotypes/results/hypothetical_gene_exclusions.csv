@@ -1,0 +1,77 @@
+analysis_ID,RAP_ID,MSU_ID,annotation,candidate_context_records,reason
+LOC_Os01g05064,Os01g0143900,LOC_Os01g05064,Conserved hypothetical protein. (Os01t0143900-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os01g05070,Os01g0144000,LOC_Os01g05070,Conserved hypothetical protein. (Os01t0144000-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os01g05100,Os01g0144300,LOC_Os01g05100,Conserved hypothetical protein. (Os01t0144300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os01g05105,Os01g0144380,LOC_Os01g05105,Hypothetical gene. (Os01t0144380-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os02g55840,Os02g0801900,LOC_Os02g55840,Conserved hypothetical protein. (Os02t0801900-01);Conserved hypothetical protein. (Os02t0801900-02),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os04g01330,Os04g0103800,LOC_Os04g01330,Hypothetical protein. (Os04t0103800-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os04g38990,Os04g0463900,LOC_Os04g38990,Conserved hypothetical protein. (Os04t0463900-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os05g16054,Os05g0249100,LOC_Os05g16054,Conserved hypothetical protein. (Os05t0249100-01);Hypothetical conserved gene. (Os05t0249100-02),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os05g23840,Os05g0304100,LOC_Os05g23840,Conserved hypothetical protein. (Os05t0304100-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os05g37830,Os05g0451300,LOC_Os05g37830,Conserved hypothetical protein. (Os05t0451300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os06g03390,Os06g0124400,LOC_Os06g03390,Conserved hypothetical protein. (Os06t0124400-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os06g48880,Os06g0702200,LOC_Os06g48880,Conserved hypothetical protein. (Os06t0702200-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os06g48930,Os06g0702400,LOC_Os06g48930,Conserved hypothetical protein. (Os06t0702400-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os07g07094,Os07g0165300,LOC_Os07g07094,Hypothetical conserved gene. (Os07t0165300-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os07g07150,Os07g0165700,LOC_Os07g07150,Conserved hypothetical protein. (Os07t0165700-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os08g32660,Os08g0422300,LOC_Os08g32660,Conserved hypothetical protein. (Os08t0422300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os08g32680,Os08g0422500,LOC_Os08g32680,Conserved hypothetical protein. (Os08t0422500-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os08g40660,Os08g0518600,LOC_Os08g40660,Conserved hypothetical protein. (Os08t0518600-01),2,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os08g40700,Os08g0519000,LOC_Os08g40700,Hypothetical conserved gene. (Os08t0519000-00),2,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os09g27160__Os09g0443700,Os09g0443700,LOC_Os09g27160,Hypothetical conserved gene. (Os09t0443700-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os09g27160__Os09g0443800,Os09g0443800,LOC_Os09g27160,Conserved hypothetical protein. (Os09t0443800-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os09g38450__Os09g0556750,Os09g0556750,LOC_Os09g38450,Hypothetical gene. (Os09t0556750-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os09g38450__Os09g0556800,Os09g0556800,LOC_Os09g38450,Conserved hypothetical protein. (Os09t0556800-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os10g24004,Os10g0381601,LOC_Os10g24004,Conserved hypothetical protein. (Os10t0381601-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os10g24010,Os10g0381700,LOC_Os10g24010,Hypothetical gene. (Os10t0381700-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g06150,Os11g0160400,LOC_Os11g06150,Conserved hypothetical protein. (Os11t0160400-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g19149,Os11g0297000,LOC_Os11g19149,Conserved hypothetical protein. (Os11t0297000-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g41860,Os11g0637300,LOC_Os11g41860,Hypothetical conserved gene. (Os11t0637300-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g42490,Os11g0644600,LOC_Os11g42490,Conserved hypothetical protein. (Os11t0644600-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g46250__Os11g0689500,Os11g0689500,LOC_Os11g46250,Conserved hypothetical protein. (Os11t0689500-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os11g46250__Os11g0689650,Os11g0689650,LOC_Os11g46250,Conserved hypothetical protein. (Os11t0689650-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+LOC_Os12g36060,Os12g0547100,LOC_Os12g36060,Conserved hypothetical protein. (Os12t0547100-01);Conserved hypothetical protein. (Os12t0547100-02),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os01g0143350,Os01g0143350,,Hypothetical gene. (Os01t0143350-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os01g0143750,Os01g0143750,,Hypothetical protein. (Os01t0143750-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0115650,Os02g0115650,,Hypothetical protein. (Os02t0115650-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0115801,Os02g0115801,,Hypothetical gene. (Os02t0115801-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0617800,Os02g0617800,,Hypothetical gene. (Os02t0617800-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0706550,Os02g0706550,,Hypothetical protein. (Os02t0706550-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0802250,Os02g0802250,,Hypothetical gene. (Os02t0802250-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0802301,Os02g0802301,,Hypothetical conserved gene. (Os02t0802301-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os02g0802575,Os02g0802575,,Hypothetical protein. (Os02t0802575-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os03g0668033,Os03g0668033,,Hypothetical gene. (Os03t0668033-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0103400,Os04g0103400,,Hypothetical conserved gene. (Os04t0103400-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0103601,Os04g0103601,,Conserved hypothetical protein. (Os04t0103601-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0104350,Os04g0104350,,Hypothetical protein. (Os04t0104350-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0458250,Os04g0458250,,Hypothetical protein. (Os04t0458250-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0458400,Os04g0458400,,Conserved hypothetical protein. (Os04t0458400-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0459200,Os04g0459200,,Hypothetical protein. (Os04t0459200-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0464300,Os04g0464300,,Hypothetical protein. (Os04t0464300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0595125,Os04g0595125,,Hypothetical protein. (Os04t0595125-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0595450,Os04g0595450,,Hypothetical conserved gene. (Os04t0595450-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os04g0595583,Os04g0595583,,Conserved hypothetical protein. (Os04t0595583-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os05g0249500,Os05g0249500,,Conserved hypothetical protein. (Os05t0249500-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os05g0451200,Os05g0451200,,Hypothetical protein. (Os05t0451200-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os05g0452151,Os05g0452151,,Hypothetical protein. (Os05t0452151-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os05g0452500,Os05g0452500,,Conserved hypothetical protein. (Os05t0452500-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os07g0165650,Os07g0165650,,Hypothetical gene. (Os07t0165650-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os07g0411250,Os07g0411250,,Conserved hypothetical protein. (Os07t0411250-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os07g0411566,Os07g0411566,,Hypothetical protein. (Os07t0411566-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0255020,Os08g0255020,,Conserved hypothetical protein. (Os08t0255020-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0255140,Os08g0255140,,Hypothetical gene. (Os08t0255140-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0376400,Os08g0376400,,Hypothetical protein. (Os08t0376400-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0391000,Os08g0391000,,Hypothetical protein. (Os08t0391000-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0391300,Os08g0391300,,Conserved hypothetical protein. (Os08t0391300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0391800,Os08g0391800,,Hypothetical protein. (Os08t0391800-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0422401,Os08g0422401,,Hypothetical gene. (Os08t0422401-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os08g0422800,Os08g0422800,,Conserved hypothetical protein. (Os08t0422800-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os10g0156300,Os10g0156300,,Hypothetical conserved gene. (Os10t0156300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0206150,Os11g0206150,,Hypothetical protein. (Os11t0206150-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0206850,Os11g0206850,,Conserved hypothetical protein. (Os11t0206850-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0473275,Os11g0473275,,Hypothetical protein. (Os11t0473275-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0508301,Os11g0508301,,Hypothetical gene. (Os11t0508301-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0637050,Os11g0637050,,Hypothetical protein. (Os11t0637050-00),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0637166,Os11g0637166,,Hypothetical gene. (Os11t0637166-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os11g0644650,Os11g0644650,,Hypothetical protein. (Os11t0644650-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions
+Os12g0480300,Os12g0480300,,Hypothetical gene. (Os12t0480300-01),1,Annotation consists exclusively of hypothetical protein/gene descriptions

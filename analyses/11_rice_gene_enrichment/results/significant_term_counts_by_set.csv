@@ -1,0 +1,7 @@
+gene_set,GO:BP,GO:MF,GO:CC,KEGG,all_significant_terms
+Day15_Control,1,1,0,0,2
+Day15_Fe_deficiency,4,4,0,0,8
+Day28_Control,0,2,1,0,3
+Day28_Fe_deficiency,1,3,0,1,5
+Day45_Control,0,1,0,0,1
+Day45_Fe_deficiency,2,2,0,1,5

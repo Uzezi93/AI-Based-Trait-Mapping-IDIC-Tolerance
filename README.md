@@ -1,1 +1,57 @@
-IRRI Project
+# Temporal mapping of iron-deficiency-induced chlorosis in direct-seeded rice
+
+This repository contains the final analysis scripts and audited supplementary tables for the manuscript **“Temporal Mapping of Iron-Deficiency-Induced Chlorosis in Direct-Seeded Rice (DSR).”** Scripts are numbered in the order in which the analysis proceeds. Superseded 408-accession, unmatched-distribution, earlier G×E, and unused temporal-haplotype workflows are not included.
+
+## Resubmission files
+
+- [Supplementary Tables S1–S22](supplementary_tables/Temporal_Mapping_IDIC_Supplementary_Table.xlsx)
+- [Revised Figures 5, 6, 8, and S9](Figures/Resubmission/)
+- [S9 carrier list](supplementary_tables/S9_haplotype_carriers.csv)
+
+The [numbered analyses](analyses/) correspond to the revised manuscript. The files originally published in [Scripts](Scripts/) and the top-level [Figures](Figures/) are earlier versions.
+
+To check the formatted workbook against the compact results and export an identical submission copy, install `openpyxl` and run:
+
+```sh
+python analyses/15_supplementary_tables/01_prepare_submission_workbook.py --output Temporal_Mapping_IDIC_Supplementary_Table_Resubmission.xlsx
+```
+
+This step verifies the curated workbook. The numbered analysis scripts generate the source results.
+
+## Analysis order
+
+1. `analyses/01_image_phenotyping/` — PlantCV classification, unweighted CV score, weighted CV score, and adjusted means.
+2. `analyses/02_phenotype_comparisons/` — paired phenotype distributions, threshold McNemar tests, correlations, and Fig. 2 assembly.
+3. `analyses/03_machine_learning/` — five-by-five nested cross-validation in the 377 accessions with complete measurements and chlorophyll-content prediction.
+4. `analyses/04_genotype_qc_and_pca/` — 3K panel filtering, GWAS input preparation, PCA, and accession crosswalks.
+5. `analyses/05_single_timepoint_gwas/` — primary five-model mrMLM analyses, rank-normalized FVR GWAS, and weighted-CV GWAS.
+6. `analyses/06_gwas_diagnostics_and_figures/` — Manhattan/Q–Q plots, FVR residual diagnostics, and Figs. 5–6.
+7. `analyses/07_snp_heritability/` — SNP heritability using all 5,302 GWAS markers, population-structure sensitivity, and check-informed broad-sense heritability.
+8. `analyses/08_gxe_and_reaction_norms/` — PC1–PC4-adjusted allelic effects, SNP-by-environment tests, and the final Figure 6 reaction norms.
+9. `analyses/09_temporal_change_gwas/` — unweighted and weighted CV change-score GWAS.
+10. `analyses/10_ld_and_candidate_genes/` — LD decay and ±250-kb candidate-gene identification.
+11. `analyses/11_rice_gene_enrichment/` — rice-specific single-timepoint and temporal-change enrichment.
+12. `analyses/12_haplotype_extraction/` — ±25-kb gene selection, HIGH/MODERATE variant filtering, and haplotype construction.
+13. `analyses/13_pc_adjusted_haplotypes/` — PC-adjusted haplotype tests, within-context BH correction, and significant-context summaries.
+14. `analyses/14_full_3k_distribution_and_gene_models/` — full-3K haplotype distribution, subpopulation enrichment, gene models, and Fig. 8.
+15. `analyses/15_supplementary_tables/` — verification and export of the audited S1–S22 supplementary workbook.
+
+The manuscript-to-code mapping is in `MANUSCRIPT_ANALYSIS_MANIFEST.tsv`. Input-path configuration is described in `PATH_CONFIGURATION.md`.
+
+## Running the workflows
+
+Run scripts from the repository root unless a script states otherwise. Each script has a short input section near the beginning. Large image, genotype, VCF, annotation, phenotype, and mrMLM intermediate files are not stored on GitHub; place them under `data/external/` or update the input path variables.
+
+The workflows use R, Python, PLINK 2.0, bcftools, SnpEff/SnpSift, and SLURM. Package requirements are listed in `R_packages.txt` and `requirements.txt`.
+
+## Audited analysis choices
+
+- Phenotype comparisons use paired accessions available in both environments at each timepoint: 400 at 15 DAS, 389 at 28 DAS, and 381 at 45 DAS.
+- Machine-learning analyses use 377 accessions with complete measurements and keep every observation from the same accession in one cross-validation fold.
+- GWAS, genomic heritability, G×E, temporal change, and haplotype analyses use the fixed 372-accession genotyped panel.
+- The primary GWAS uses 5,302 SNPs and PC1–PC4; final FVR GWAS uses the rank-based inverse-normal-transformed phenotype.
+- Candidate genes are identified within ±250 kb of MTAs supported by at least two models; genes within ±25 kb enter haplotype analysis.
+- Haplotype construction retains SnpEff HIGH- or MODERATE-impact variants. Association models adjust for PC1–PC4 and use BH correction across genes within each phenotype–timepoint–environment combination.
+- The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the kinship sensitivity results, and S22 identifies all 5,302 GWAS markers. The original marker-selection settings are pending provenance confirmation. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.
+
+Full numerical reruns require the external source data described in `DATA_AVAILABILITY.md`.

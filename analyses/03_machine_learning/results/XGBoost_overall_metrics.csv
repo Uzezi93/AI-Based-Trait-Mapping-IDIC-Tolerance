@@ -1,0 +1,15 @@
+Score,Metric,Value
+Unweighted CV,Accuracy,0.6480990274093722
+Unweighted CV,Kappa,0.46758497843493124
+Unweighted CV,AccuracyLower,0.6280157236569185
+Unweighted CV,AccuracyUpper,0.6677979660135167
+Unweighted CV,AccuracyNull,0.3770999115826702
+Unweighted CV,AccuracyPValue,1.1029426744453354e-149
+Unweighted CV,McnemarPValue,0.06934381966454678
+Weighted CV,Accuracy,0.6454465075154731
+Weighted CV,Kappa,0.4634950171143447
+Weighted CV,AccuracyLower,0.6253331221967456
+Weighted CV,AccuracyUpper,0.6651824211531396
+Weighted CV,AccuracyNull,0.3770999115826702
+Weighted CV,AccuracyPValue,8.477262125324428e-147
+Weighted CV,McnemarPValue,0.006322444039380327

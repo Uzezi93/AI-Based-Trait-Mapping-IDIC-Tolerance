@@ -1,0 +1,11 @@
+score_type,gene_set,interval,environment,input_genes,mapped_genes,unmapped_genes,mapping_percent,significant_terms,top_adjusted_P,top_terms
+Unweighted CV change,Unweighted_15to28_Control,15-28 DAS,Control,41,41,0,100,3,0.001014897611068547,acetyl-CoA hydrolase activity; coenzyme A diphosphatase activity; coenzyme A catabolic process
+Unweighted CV change,Unweighted_15to28_Fe_deficiency,15-28 DAS,Fe-deficiency,96,96,0,100,2,0.012151795156662775,defense response to other organism; ADP binding
+Unweighted CV change,Unweighted_15to45_Fe_deficiency,15-45 DAS,Fe-deficiency,288,287,1,99.7,0,NA,No significant GO or KEGG terms
+Unweighted CV change,Unweighted_28to45_Control,28-45 DAS,Control,105,103,2,98.1,1,0.0010740417837542574,chitinase activity
+Unweighted CV change,Unweighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,271,267,4,98.5,2,0.011193157676198743,spliceosomal complex; defense response to other organism
+Weighted CV change,Weighted_15to28_Control,15-28 DAS,Control,109,109,0,100,1,0.04983316122830571,ABC transporters
+Weighted CV change,Weighted_15to28_Fe_deficiency,15-28 DAS,Fe-deficiency,57,57,0,100,9,0.0024456464786940433,structural constituent of ribosome; ribosome; translation; protein biosynthetic process; structural molecule activity
+Weighted CV change,Weighted_15to45_Control,15-45 DAS,Control,92,90,2,97.8,34,1.7905361589303459e-13,cell surface receptor protein serine/threonine kinase signaling pathway; enzyme-linked receptor protein signaling pathway; response to oomycetes; defense response to oomycetes; transmembrane receptor protein serine/threonine kinase activity
+Weighted CV change,Weighted_15to45_Fe_deficiency,15-45 DAS,Fe-deficiency,322,322,0,100,0,NA,No significant GO or KEGG terms
+Weighted CV change,Weighted_28to45_Fe_deficiency,28-45 DAS,Fe-deficiency,80,80,0,100,5,2.836606522217917e-4,xenobiotic export from cell; xenobiotic detoxification by transmembrane export across the plasma membrane; xenobiotic transmembrane transporter activity; xenobiotic transport; export across plasma membrane
