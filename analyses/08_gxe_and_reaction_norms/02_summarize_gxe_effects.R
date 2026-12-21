@@ -9,7 +9,7 @@ suppressPackageStartupMessages({
 
 args <- commandArgs(trailingOnly = TRUE)
 analysis_dir <- if (length(args) >= 1) args[[1]] else getwd()
-input_file <- file.path(analysis_dir, "MTA_GxE_PC1-PC4_only_results.csv")
+input_file <- file.path(analysis_dir, "MTA_GxE_PC_kinship_results.csv")
 
 if (!file.exists(input_file)) stop("Missing input file: ", input_file)
 
@@ -52,10 +52,10 @@ interactions <- results %>%
   )
 
 write.csv(effects,
-          file.path(analysis_dir, "S18_environment_effect_plot_data_nominalP.csv"),
+          file.path(analysis_dir, "S22_environment_effect_plot_data_nominalP.csv"),
           row.names = FALSE)
 write.csv(interactions,
-          file.path(analysis_dir, "S18_interaction_plot_data_nominalP.csv"),
+          file.path(analysis_dir, "S22_interaction_plot_data_nominalP.csv"),
           row.names = FALSE)
 
 effect_summary <- effects %>%
@@ -77,10 +77,10 @@ interaction_summary <- interactions %>%
   )
 
 write.csv(effect_summary,
-          file.path(analysis_dir, "S18_environment_effect_summary_nominalP.csv"),
+          file.path(analysis_dir, "S22_environment_effect_summary_nominalP.csv"),
           row.names = FALSE)
 write.csv(interaction_summary,
-          file.path(analysis_dir, "S18_interaction_summary_nominalP.csv"),
+          file.path(analysis_dir, "S22_interaction_summary_nominalP.csv"),
           row.names = FALSE)
 
 env_cols <- c("Control" = "#238B45", "Fe-deficiency" = "#B2182B")
@@ -138,7 +138,7 @@ p_bottom <- ggplot(
   ) +
   labs(
     x = "DAS",
-    y = "Absolute PC-adjusted G×E effect difference",
+    y = "Absolute PC and kinship-adjusted G×E effect difference",
     color = "Trait"
   ) +
   theme_bw(base_size = 12) +
@@ -153,7 +153,7 @@ fig <- p_top / p_bottom +
   plot_annotation(tag_levels = "A") &
   theme(plot.tag = element_text(face = "bold", size = 16))
 
-out_base <- file.path(analysis_dir, "S18_PC_adjusted_GxE_nominalP")
+out_base <- file.path(analysis_dir, "S22_PC_adjusted_GxE_nominalP")
 ggsave(paste0(out_base, ".png"), fig, width = 12, height = 9, dpi = 300, bg = "white")
 ggsave(paste0(out_base, ".pdf"), fig, width = 12, height = 9, device = "pdf")
 

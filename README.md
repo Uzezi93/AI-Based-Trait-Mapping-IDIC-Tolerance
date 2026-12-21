@@ -27,12 +27,12 @@ This step verifies the curated workbook. The numbered analysis scripts generate 
 5. `analyses/05_single_timepoint_gwas/` — primary five-model mrMLM analyses, rank-normalized FVR GWAS, and weighted-CV GWAS.
 6. `analyses/06_gwas_diagnostics_and_figures/` — Manhattan/Q–Q plots, FVR residual diagnostics, and Figs. 5–6.
 7. `analyses/07_snp_heritability/` — SNP heritability using all 5,302 GWAS markers, population-structure sensitivity, and check-informed broad-sense heritability.
-8. `analyses/08_gxe_and_reaction_norms/` — PC1–PC4-adjusted allelic effects, SNP-by-environment tests, and the final Figure 6 reaction norms.
+8. `analyses/08_gxe_and_reaction_norms/` — Joint two-environment PC and kinship models, SNP-by-environment contrasts, and Figures 6, S21B, and S22.
 9. `analyses/09_temporal_change_gwas/` — unweighted and weighted CV change-score GWAS.
 10. `analyses/10_ld_and_candidate_genes/` — LD decay and ±250-kb candidate-gene identification.
 11. `analyses/11_rice_gene_enrichment/` — rice-specific single-timepoint and temporal-change enrichment.
 12. `analyses/12_haplotype_extraction/` — ±25-kb gene selection, HIGH/MODERATE variant filtering, and haplotype construction.
-13. `analyses/13_pc_adjusted_haplotypes/` — PC-adjusted haplotype tests, within-context BH correction, and significant-context summaries.
+13. `analyses/13_pc_adjusted_haplotypes/` — Primary PC and kinship haplotype tests, adjusted means, Tukey contrasts, and significant-context figures.
 14. `analyses/14_full_3k_distribution_and_gene_models/` — full-3K haplotype distribution, subpopulation enrichment, gene models, and Fig. 8.
 15. `analyses/15_supplementary_tables/` — verification and export of the audited S1–S22 supplementary workbook.
 
@@ -52,7 +52,7 @@ The workflows use R, Python, PLINK 2.0, bcftools, SnpEff/SnpSift, and SLURM. Pac
 - The primary GWAS uses 5,302 SNPs and PC1–PC4; final FVR GWAS uses the rank-based inverse-normal-transformed phenotype.
 - Candidate genes are identified within ±250 kb of MTAs supported by at least two models; genes within ±25 kb enter haplotype analysis.
 - Haplotype construction retains SnpEff HIGH- or MODERATE-impact variants. Association models adjust for PC1–PC4 and use BH correction across genes within each phenotype–timepoint–environment combination.
-- The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the kinship sensitivity results, and S22 identifies all 5,302 GWAS markers. The original marker-selection settings are pending provenance confirmation. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.
+- The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the primary PC and kinship tests and Tukey contrasts, and S22 identifies all 5,302 GWAS markers. IRRI selected the GWAS markers using its in-house pipeline. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.
 
 Full numerical reruns require the external source data described in `DATA_AVAILABILITY.md`.
 
@@ -71,3 +71,23 @@ The earlier scripts in workflow 14 produce intermediate allele-pattern
 assignments. Script 10 applies the final significance rule and corrects the
 one-sided enrichment tests across haplotypes and subpopulations within each
 gene context. Run script 05 on its output directory to regenerate the figures.
+
+
+### Reproducing the joint models
+
+Set `IDIC_ANALYSIS_ROOT` to the analysis data folder and `IDIC_GRM_RDS` to the
+relationship matrix built with `analyses/07_snp_heritability/build_gwas_relationship_matrix.R`.
+The G×E scripts use the same marker, phenotype, and PC inputs listed in
+`PATH_CONFIGURATION.md`. Run `01_test_mta_by_environment.R` and
+`03_weighted_cv_reaction_norms.R`, then pass the main G×E output folder
+to `02_summarize_gxe_effects.R`.
+
+For haplotypes, give `05_test_haplotypes_with_kinship.R` the analysis-accession
+folder produced by the preprocessing workflow, the same GRM, and a results folder.
+Run `07_prepare_primary_haplotype_outputs.py` to construct the significant-context
+summary, the plotting data, and the study-panel assignments. Give the summary
+and plotting data to `06_plot_kinship_haplotypes.R`. Use
+`01_build_favorable_definitions.py` to nominate the supported ordered allele
+patterns before extracting full-panel genotypes, then `10_tukey_supported_haplotypes.py`
+to summarize carrier distributions and enrichment. The same final results feed
+`analyses/15_supplementary_tables/02_update_primary_kinship_tables.py`.

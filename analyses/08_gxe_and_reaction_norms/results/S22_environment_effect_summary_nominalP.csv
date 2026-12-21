@@ -1,0 +1,17 @@
+"Trait","Day","Environment","MTAs","median_absolute_effect","significant_environment_effects"
+"FVR","15","Control",13,0.427607689478496,9
+"FVR","15","Fe-deficiency",13,0.230131928566685,4
+"FVR","28","Control",15,0.137330963743113,4
+"FVR","28","Fe-deficiency",15,0.474629421538297,11
+"FVR","45","Control",16,0.191533264188621,6
+"FVR","45","Fe-deficiency",16,0.418190575940965,11
+"CV","15","Control",11,0.379180404921881,5
+"CV","15","Fe-deficiency",11,0.344388466954459,5
+"CV","28","Control",5,0.217756243395428,2
+"CV","28","Fe-deficiency",5,0.39763519601768,4
+"CV","45","Control",11,0.10673872312717,2
+"CV","45","Fe-deficiency",11,0.384315456677491,10
+"CC","28","Control",12,0.444518975568112,5
+"CC","28","Fe-deficiency",12,0.230207452231527,5
+"CC","45","Control",15,0.306514044937088,6
+"CC","45","Fe-deficiency",15,0.361833816051219,8

@@ -1,10 +1,9 @@
 #!/usr/bin/env Rscript
 
-# Formal MTA-by-environment tests using PC1-PC4 only for population structure.
-# Environment differences are tested from paired within-accession changes.
+# Joint MTA-by-environment tests with PC1-PC4 and genomic kinship.
+# The interaction contrasts the two environment-specific marker coefficients.
 
 suppressPackageStartupMessages({
-  library(sandwich)
   library(ggplot2)
   library(dplyr)
   library(patchwork)
@@ -13,8 +12,8 @@ suppressPackageStartupMessages({
 
 options(stringsAsFactors = FALSE)
 
-analysis_root <- "/Users/uzeziokinedo/Documents/Paper_Submissions/Plant_genome_figures/Plant_Phenome_Revision"
-output_dir <- Sys.getenv("IDIC_GXE_OUTPUT_DIR", file.path(getwd(), "MTA_GxE_PC1-PC4_Only"))
+analysis_root <- Sys.getenv("IDIC_ANALYSIS_ROOT", unset = getwd())
+output_dir <- Sys.getenv("IDIC_GXE_OUTPUT_DIR", file.path(getwd(), "MTA_GxE_PC_kinship"))
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 genotype_file <- file.path(
@@ -53,6 +52,8 @@ wald_summary <- function(estimate, variance) {
   )
 }
 
+script_file <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
+source(file.path(dirname(normalizePath(script_file)), "fit_joint_kinship.R"))
 message("Reading inputs...")
 geno <- read.csv(genotype_file, check.names = FALSE)
 mta <- read.csv(mta_file, check.names = FALSE)
@@ -144,43 +145,12 @@ for (i in seq_len(nrow(mta_tests))) {
     fe_dat[, c("IID", "Value_z")],
     by = "IID", suffixes = c("_Control", "_Fe")
   )
-  # Estimate the same SNP's effect in both environments, even if GWAS found
-  # it in only one. Regress the paired Fe-minus-control difference on that
-  # SNP and the PCs to test whether its effect changes between environments.
-  wide$Difference_z <- wide$Value_z_Fe - wide$Value_z_Control
+  result <- kinship_test(wide)
+  control <- result$control
+  fe <- result$fe
+  interaction <- result$interaction
 
-  fits <- tryCatch(
-    list(
-      control = lm(Value_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = control_dat),
-      fe = lm(Value_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = fe_dat),
-      interaction = lm(Difference_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = wide)
-    ),
-    error = function(e) e
-  )
-
-  if (inherits(fits, "error")) {
-    failures[[length(failures) + 1]] <- data.frame(
-      Trait = test$Trait, Day = test$Day, RS = test$RS,
-      Reason = conditionMessage(fits)
-    )
-    next
-  }
-
-  # HC3 robust covariance is used for each PC-adjusted regression.
-  # Use HC3 standard errors so inference is less sensitive to unequal
-  # residual variance across genotype groups.
-  V_control <- vcovHC(fits$control, type = "HC3")
-  V_fe <- vcovHC(fits$fe, type = "HC3")
-  V_interaction <- vcovHC(fits$interaction, type = "HC3")
-  control <- wald_summary(coef(fits$control)["Genotype"], V_control["Genotype", "Genotype"])
-  fe <- wald_summary(coef(fits$fe)["Genotype"], V_fe["Genotype", "Genotype"])
-  interaction <- wald_summary(
-    coef(fits$interaction)["Genotype"],
-    V_interaction["Genotype", "Genotype"]
-  )
-
-  unique_genotypes <- dat[!duplicated(dat$IID), c("IID", "Genotype")]
-  n_by_allele <- table(unique_genotypes$Genotype)
+  n_by_allele <- table(wide$Genotype)
   n_ref <- if ("0" %in% names(n_by_allele)) unname(n_by_allele["0"]) else 0
   n_eff <- if ("1" %in% names(n_by_allele)) unname(n_by_allele["1"]) else 0
 
@@ -248,7 +218,12 @@ opposite <- sign(results$Control_effect_SD) != sign(results$Fe_deficiency_effect
 
 # Use the interaction test to assess the effect difference. The two
 # within-environment tests show where the effect is supported.
-results$Evidence_class <- "No significant GxE interaction"
+results$Evidence_class <- ifelse(
+  interaction_sig, "Significant interaction, no significant within-environment effects",
+  "No significant GxE interaction"
+)
+results$Evidence_class[interaction_sig & control_sig & fe_sig & !opposite] <-
+  "Significant interaction with same-direction effects in both environments"
 results$Evidence_class[!interaction_sig & control_sig & fe_sig & !opposite] <-
   "Apparently stable: significant same-direction effects in both environments"
 results$Evidence_class[interaction_sig & xor(control_sig, fe_sig)] <-
@@ -267,8 +242,8 @@ effects <- merge(
   by = c("Trait", "Day", "RS"), all.x = TRUE
 )
 
-write.csv(results, file.path(output_dir, "MTA_GxE_PC1-PC4_only_results.csv"), row.names = FALSE)
-write.csv(effects, file.path(output_dir, "MTA_environment_effects_PC1-PC4_only.csv"), row.names = FALSE)
+write.csv(results, file.path(output_dir, "MTA_GxE_PC_kinship_results.csv"), row.names = FALSE)
+write.csv(effects, file.path(output_dir, "MTA_environment_effects_PC_kinship.csv"), row.names = FALSE)
 if (length(failures)) {
   write.csv(do.call(rbind, failures), file.path(output_dir, "model_failures.csv"), row.names = FALSE)
 }
@@ -339,14 +314,14 @@ ylab <- ggdraw() +
 
 fig6_style <- plot_grid(ylab, reaction_stack, ncol = 2, rel_widths = c(0.055, 1))
 
-out_base <- file.path(output_dir, "MTA_GxE_PC1-PC4_only_Figure6_layout")
+out_base <- file.path(output_dir, "MTA_GxE_PC_kinship_Figure6_layout")
 ggsave(paste0(out_base, ".png"), fig6_style, width = 11, height = 10, dpi = 400, bg = "white")
 ggsave(paste0(out_base, ".tiff"), fig6_style, width = 11, height = 10, dpi = 300,
        compression = "lzw", bg = "white")
 ggsave(paste0(out_base, ".pdf"), fig6_style, width = 11, height = 10, device = "pdf", bg = "white")
 
 summary_lines <- c(
-  "MTA-BY-ENVIRONMENT ANALYSIS USING PC1-PC4 ONLY",
+  "MTA-BY-ENVIRONMENT ANALYSIS USING PC1-PC4 AND KINSHIP",
   paste0("Date run: ", Sys.Date()),
   paste0("MTAs tested: ", nrow(results)),
   paste0("Nominally significant interactions (P < 0.05): ", sum(interaction_sig)),
@@ -360,15 +335,14 @@ summary_lines <- c(
          sum(!interaction_sig & control_sig & fe_sig & !opposite)),
   paste0("Paired accessions per marker: ", min(results$Paired_accessions), "-", max(results$Paired_accessions)),
   "",
-  "Allelic effects are estimated separately in the two environments, with PC1-PC4 as covariates.",
-  "The interaction is tested with the paired within-accession change (Fe deficiency minus control).",
-  "HC3 robust standard errors are used for the PC-adjusted regressions.",
-  "No genomic relationship random effect was included.",
-  "Nominal P < 0.05 is used for primary interpretation; BH-adjusted values are retained as sensitivity analyses.",
+  "The joint model includes environment-specific SNP and PC effects, genomic kinship,",
+  "and residual covariance between measurements from the same accession.",
+  "The interaction contrasts the fitted SNP effects (Fe deficiency minus control).",
+  "Wald P < 0.05 is the nominal threshold for endpoint and interaction tests.",
   "The plot includes all tested SNPs. Colored points have environment-specific P < 0.05;",
   paste("green indicates control, red indicates Fe deficiency, and open gray points",
         "are nonsignificant. Purple lines indicate interaction P < 0.05.")
 )
-writeLines(summary_lines, file.path(output_dir, "README_PC1-PC4_only_analysis.txt"))
+writeLines(summary_lines, file.path(output_dir, "README_PC_kinship_analysis.txt"))
 
 cat(paste(summary_lines, collapse = "\n"), "\n")

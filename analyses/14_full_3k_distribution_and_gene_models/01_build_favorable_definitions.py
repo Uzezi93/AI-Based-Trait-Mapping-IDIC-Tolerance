@@ -21,18 +21,25 @@ excluded = set(args.exclude_gene)
 selected = []
 
 with open(args.adjusted_means, newline="", encoding="utf-8-sig") as handle:
+    contexts = {}
     for row in csv.DictReader(handle):
-        if row.get("is_best_adjusted_mean", "").upper() != "TRUE":
-            continue
-        try:
-            significant = float(row["BH_P_within_context"]) < 0.05
-        except (KeyError, TypeError, ValueError):
-            significant = False
-        if not significant:
-            continue
-        if row.get("analysis_ID") in excluded or row.get("MSU_ID") in excluded:
-            continue
-        selected.append(row)
+        if float(row["BH_P_within_context"]) < .05 and not (
+            row["analysis_ID"] in excluded or row["MSU_ID"] in excluded
+        ):
+            contexts.setdefault((row["context_ID"], row["analysis_ID"]), []).append(row)
+
+for rows in contexts.values():
+    direction = 1 if rows[0]["phenotyping_method"] == "CC" else -1
+    for row in rows:
+        letters = set(row["Tukey_group"].strip())
+        if not letters:
+            raise ValueError(f"Missing Tukey group for {row['analysis_ID']} {row['Hap_label']}.")
+        if any(
+            direction * (float(row["emmean"]) - float(other["emmean"])) > 0
+            and letters.isdisjoint(other["Tukey_group"].strip())
+            for other in rows
+        ):
+            selected.append(row)
 
 if not selected:
     raise SystemExit("No BH-significant favorable haplotypes were found.")

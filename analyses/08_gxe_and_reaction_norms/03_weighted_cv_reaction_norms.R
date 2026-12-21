@@ -17,17 +17,13 @@ suppressPackageStartupMessages({
   library(tidyr)
   library(ggplot2)
   library(ggrepel)
-  library(sandwich)
   library(patchwork)
 })
 
-revision_dir <- paste0(
-  "~/Documents/Paper_Submissions/",
-  "Plant_genome_figures/Plant_Phenome_Revision"
-)
-
+revision_dir <- Sys.getenv("IDIC_ANALYSIS_ROOT", unset = getwd())
 weighted_dir <- file.path(revision_dir, "GWAS_Weighted_CV_Score")
-output_dir <- file.path(revision_dir, "Weighted_CV_Overlap_and_Reaction_Norm")
+output_dir <- Sys.getenv("IDIC_WEIGHTED_GXE_OUTPUT_DIR",
+                         file.path(getwd(), "Weighted_CV_Overlap_and_Reaction_Norm"))
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 weighted_file <- file.path(weighted_dir, "All_Weighted_CV_Identified_MTAs.csv")
@@ -234,7 +230,7 @@ ggsave(
 )
 
 # ============================================================
-# 2) PC1-PC4-adjusted reaction norms for all weighted-CV MTAs
+# 2) PC1-PC4 and kinship-adjusted reaction norms for all weighted-CV MTAs
 # ============================================================
 
 # Use the same 5,302-marker genotype panel and four PCs used in the
@@ -266,7 +262,7 @@ run_specs <- tidyr::expand_grid(
 required_files <- c(genotype_file, pca_file, run_specs$Phenotype_file)
 if (any(!file.exists(required_files))) {
   stop(
-    "Missing PC-adjusted reaction-norm input files:\n",
+    "Missing PC and kinship-adjusted reaction-norm input files:\n",
     paste(required_files[!file.exists(required_files)], collapse = "\n")
   )
 }
@@ -289,6 +285,9 @@ wald_summary <- function(estimate, variance) {
 }
 
 message("Reading genotype, PCA, and weighted-CV phenotype inputs...")
+analysis_root <- revision_dir
+script_file <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
+source(file.path(dirname(normalizePath(script_file)), "fit_joint_kinship.R"))
 geno <- read.csv(genotype_file, check.names = FALSE)
 geno[["rs#"]] <- as.character(geno[["rs#"]])
 genotype_ids <- normalize_id(names(geno)[-(1:3)])
@@ -327,7 +326,7 @@ reaction_results <- vector("list", nrow(weighted_tests))
 reaction_effects <- vector("list", nrow(weighted_tests))
 model_failures <- list()
 
-message("Fitting PC1-PC4-adjusted models for ", nrow(weighted_tests), " weighted-CV MTAs...")
+message("Fitting PC1-PC4 and kinship models for ", nrow(weighted_tests), " weighted-CV MTAs...")
 
 for (i in seq_len(nrow(weighted_tests))) {
   test <- weighted_tests[i, ]
@@ -391,36 +390,11 @@ for (i in seq_len(nrow(weighted_tests))) {
   # Estimate both effects using the same coded allele and paired accessions,
   # even if the marker was found in just one environment. Use the paired
   # difference to test the interaction.
-  wide$Difference_z <- wide$Value_z_Fe - wide$Value_z_Control
 
-  fits <- tryCatch(
-    list(
-      control = lm(Value_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = control_dat),
-      fe = lm(Value_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = fe_dat),
-      interaction = lm(Difference_z ~ Genotype + PC1 + PC2 + PC3 + PC4, data = wide)
-    ),
-    error = function(e) e
-  )
-
-  if (inherits(fits, "error")) {
-    model_failures[[length(model_failures) + 1]] <- data.frame(
-      Day = test$Day, RS = test$RS, Reason = conditionMessage(fits)
-    )
-    next
-  }
-
-  control <- wald_summary(
-    coef(fits$control)["Genotype"],
-    vcovHC(fits$control, type = "HC3")["Genotype", "Genotype"]
-  )
-  fe <- wald_summary(
-    coef(fits$fe)["Genotype"],
-    vcovHC(fits$fe, type = "HC3")["Genotype", "Genotype"]
-  )
-  interaction <- wald_summary(
-    coef(fits$interaction)["Genotype"],
-    vcovHC(fits$interaction, type = "HC3")["Genotype", "Genotype"]
-  )
+  result <- kinship_test(wide)
+  control <- result$control
+  fe <- result$fe
+  interaction <- result$interaction
 
   unique_genotypes <- dat[!duplicated(dat$IID), c("IID", "Genotype")]
   n_by_allele <- table(unique_genotypes$Genotype)
@@ -499,7 +473,7 @@ reaction_data <- reaction_data %>%
 
 write_csv(
   reaction_results,
-  file.path(output_dir, "Weighted_CV_PC1-PC4_reaction_norm_model_results.csv")
+  file.path(output_dir, "Weighted_CV_PC_kinship_reaction_norm_model_results.csv")
 )
 write_csv(
   reaction_data,
@@ -541,7 +515,7 @@ reaction_plot <- ggplot(
     labels = c(`TRUE` = "MTA-detection environment", `FALSE` = "Opposite environment")
   ) +
   labs(
-    title = "PC1-PC4-adjusted reaction norms of weighted CV score MTAs",
+    title = "PC1-PC4 and kinship-adjusted reaction norms of weighted CV score MTAs",
     x = NULL,
     y = "Standardized marker effect",
     color = "Environment",
@@ -577,25 +551,25 @@ s29_plot <- (overlap_plot / reaction_plot) +
   theme(plot.tag = element_text(face = "bold", size = 18))
 
 ggsave(
-  file.path(output_dir, "S28_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.png"),
+  file.path(output_dir, "S21_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.png"),
   s29_plot, width = 12, height = 11, dpi = 400, bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S28_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.pdf"),
+  file.path(output_dir, "S21_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.pdf"),
   s29_plot, width = 12, height = 11, bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S28_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.tiff"),
+  file.path(output_dir, "S21_Fig_Weighted_CV_MTA_overlap_and_reaction_norms.tiff"),
   s29_plot, width = 12, height = 11, dpi = 300,
   compression = "lzw", bg = "white"
 )
 
 caption <- paste0(
-  "S28 Fig. Exact overlap and reaction norms of weighted computer vision (CV) score ",
+  "S21 Fig. Exact overlap and reaction norms of weighted computer vision (CV) score ",
   "marker-trait associations (MTAs). A: Exact marker overlaps between weighted CV score ",
   "and unweighted CV score, rank-transformed field visual rating (FVR), or chlorophyll ",
   "content (CC) across timepoints and environments. Points represent exact marker matches, ",
-  "and lines connect the same SNP across timepoints. B: Reaction norms of PC1-PC4-adjusted, ",
+  "and lines connect the same SNP across timepoints. B: Reaction norms of PC1-PC4 and kinship-adjusted, ",
   "standardized weighted CV marker effects between control and Fe-deficient environments at ",
   "15, 28, and 45 days after sowing (DAS). Filled points indicate the environment in which ",
   "the MTA was detected, open points show its estimated effect in the opposite environment, ",
@@ -603,14 +577,14 @@ caption <- paste0(
 )
 writeLines(
   caption,
-  file.path(output_dir, "S28_Fig_Weighted_CV_MTA_overlap_and_reaction_norms_caption.txt")
+  file.path(output_dir, "S21_Fig_Weighted_CV_MTA_overlap_and_reaction_norms_caption.txt")
 )
 
 readme <- c(
-  "Weighted CV overlap and PC1-PC4-adjusted reaction-norm analysis",
+  "Weighted CV overlap and PC1-PC4 and kinship reaction-norm analysis",
   "",
   paste0("Weighted CV MTAs: ", nrow(weighted)),
-  paste0("PC-adjusted MTA tests completed: ", nrow(reaction_results)),
+  paste0("PC and kinship-adjusted MTA tests completed: ", nrow(reaction_results)),
   paste0(
     "Weighted CV MTAs with any exact overlap: ",
     exact_pairs %>% distinct(Chromosome, Marker_position) %>% nrow()
@@ -636,19 +610,18 @@ readme <- c(
   ),
   "",
   "Exact overlap was defined as the same chromosome and physical marker position.",
-  "Each environment-specific standardized effect was estimated as:",
-  "standardized weighted CV phenotype ~ SNP + PC1 + PC2 + PC3 + PC4.",
-  "Only accessions represented in both environments at a timepoint were used.",
-  "HC3 robust standard errors were used for model estimates and confidence intervals.",
+  "The joint model fitted environment-specific SNP and PC effects, genomic kinship,",
+  "and residual covariance between paired measurements of each accession.",
+  "The interaction compares the fitted Fe-deficiency and control marker effects.",
   "Filled points identify the original MTA-detection environment; open points show the",
-  "PC-adjusted estimate for the same allele in the opposite environment.",
+  "PC and kinship-adjusted estimate for the same allele in the opposite environment.",
   "Labels identify SNPs with an exact overlap in another phenotyping method."
 )
 writeLines(readme, file.path(output_dir, "README.txt"))
 
 capture.output(sessionInfo(), file = file.path(output_dir, "sessionInfo.txt"))
 
-cat("Weighted CV overlap and PC1-PC4-adjusted reaction-norm analysis completed.\n")
+cat("Weighted CV overlap and PC1-PC4 and kinship reaction-norm analysis completed.\n")
 print(overall_overlap_summary)
 cat("\nReaction-norm models:\n")
 print(reaction_results %>%

@@ -46,13 +46,17 @@ for name in ("adjusted_means", "study_assignments", "full_assignments", "panel_l
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 
-means, full, study = defaultdict(list), defaultdict(list), defaultdict(list)
+means, full, study = defaultdict(list), defaultdict(dict), defaultdict(list)
 for row in read(args.adjusted_means):
     if float(row["BH_P_within_context"]) < .05:
         means[key(row)].append(row)
 for row in read(args.full_assignments):
     if row["Subpopulation"]:
-        full[key(row)].append(row)
+        cohort = full[key(row)]
+        existing = cohort.setdefault(row["IID"], row)
+        fields = ("Allele_pattern", "variant_order", "Subpopulation")
+        if any(existing[field] != row[field] for field in fields):
+            raise ValueError(f"Conflicting full-panel calls for {key(row)} {row['IID']}.")
 for row in read(args.study_assignments):
     study[key(row)].append(row)
 panel = read(args.panel_labels)
@@ -64,7 +68,7 @@ for group, groups in sorted(means.items(), key=lambda item: (int(item[1][0]["day
     groups.sort(key=lambda x: (int(x["favorable_rank"]), x["Hap_label"]))
     reference = groups[0]
     target_direction = 1 if reference["phenotyping_method"] == "CC" else -1
-    cohort = full[group]
+    cohort = list(full[group].values())
     variants, = {row["variant_order"] for row in cohort}
     assert len({row["IID"] for row in cohort}) == len(cohort)
     populations_n = Counter(row["Subpopulation"] for row in cohort)

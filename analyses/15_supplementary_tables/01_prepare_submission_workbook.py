@@ -80,6 +80,35 @@ def check_carriers(workbook):
     check_csv("S9 carrier list", carriers, SUPPLEMENT / "S9_haplotype_carriers.csv")
 
 
+def check_reaction_norms(workbook):
+    folder = DATA / "08_gxe_and_reaction_norms" / "results"
+    cases = [
+        ("S15 Table", "MTA_GxE_PC_kinship_results.csv", False),
+        ("S16 Table", "Weighted_CV_PC_kinship_reaction_norm_model_results.csv", True),
+    ]
+    for sheet, filename, weighted in cases:
+        with (folder / filename).open(newline="") as stream:
+            keys = ("Day", "RS") if weighted else ("Trait", "Day", "RS")
+            fits = {tuple(row[k] for k in keys): row for row in csv.DictReader(stream)}
+        rows = populated_rows(workbook[sheet], 4)
+        if len(rows) != 2 * len(fits):
+            raise ValueError(f"{sheet} does not have two endpoints per marker test.")
+        traits = {"CV score": "CV", "Rank-transformed FVR": "FVR", "Chlorophyll content": "CC"}
+        for row in rows:
+            key = (str(row[0]), str(row[1])) if weighted else (traits[row[0]], str(row[1]), str(row[2]))
+            fit = fits[key]
+            environment = row[4] if weighted else row[5]
+            prefix = "Control" if environment == "Control" else "Fe_deficiency"
+            y_offset, interaction_offset = (5, 18) if weighted else (7, 21)
+            values = [fit[f"{prefix}_{field}"] for field in ("effect_SD", "SE", "lower95", "upper95", "P")]
+            values += [fit[f"Interaction_{field}"] for field in ("difference_SD", "SE", "lower95", "upper95", "P")]
+            observed = row[y_offset:y_offset+5] + row[interaction_offset:interaction_offset+5]
+            if not all(matches(cell, value) for cell, value in zip(observed, values)):
+                raise ValueError(f"{sheet} differs from the joint model for {key}, {environment}.")
+            if not weighted and row[26] != fit["Evidence_class"]:
+                raise ValueError(f"{sheet} evidence class differs from the joint model for {key}.")
+
+
 def check_workbook(source):
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
@@ -98,15 +127,22 @@ def check_workbook(source):
         )
         kinship = DATA / "13_pc_adjusted_haplotypes" / "results"
         check_csv(
-            "S21 gene-context tests", populated_rows(workbook["S21 Table"], 4, 142, 13),
-            kinship / "PC_and_kinship_haplotype_tests.csv",
-            columns=[0, 4, 6, 7, 8, 9, 10, 15, 11, 12, 13, 14, 16],
+            "S21 gene-context tests", populated_rows(workbook["S21 Table"], 4, 142, 11),
+            kinship / "haplotype_PC_kinship_tests.csv",
+            columns=[0, 4, 6, 7, 8, 13, 9, 10, 11, 12, 14],
         )
-        check_csv(
-            "S21 pairwise comparisons", populated_rows(workbook["S21 Table"], 147, columns=7),
-            kinship / "Figure_8_kinship_pairwise_comparisons.csv",
-            columns=[0, 2, 3, 4, 5, 6, 7],
-        )
+        with (kinship / "haplotype_PC_kinship_tests.csv").open(newline="") as stream:
+            significant = {(row["analysis_ID"], row["context_ID"])
+                           for row in csv.DictReader(stream) if float(row["kinship_BH_P"]) < .05}
+        with (kinship / "PC_kinship_Tukey_comparisons.csv").open(newline="") as stream:
+            comparisons = [row for row in csv.reader(stream) if tuple(row[:2]) in significant]
+        actual_pairs = populated_rows(workbook["S21 Table"], 146, columns=8)
+        if len(actual_pairs) != len(comparisons) or any(
+            not all(matches(cell, value) for cell, value in zip(actual, expected))
+            for actual, expected in zip(actual_pairs, comparisons)
+        ):
+            raise ValueError("S21 contrasts differ from the primary haplotype model.")
+        check_reaction_norms(workbook)
         check_csv(
             "S22", populated_rows(workbook["S22 Table"], 4, columns=6),
             DATA / "04_genotype_qc_and_pca" / "results" / "GWAS_5302_marker_inventory.csv",
@@ -128,7 +164,7 @@ def main():
     args = parser.parse_args()
 
     check_workbook(args.workbook)
-    print("Verified S1–S22, the S9 carrier definitions and rows, and the S11/S20–S22 results.")
+    print("Verified S1–S22, the S9 carrier definitions and rows, and the S11/S15–S16/S20–S22 results.")
     if args.output:
         if args.output.resolve() == args.workbook.resolve():
             parser.error("--output must be different from --workbook")
