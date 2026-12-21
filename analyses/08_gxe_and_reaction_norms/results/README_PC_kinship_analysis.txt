@@ -2,7 +2,7 @@ MTA-BY-ENVIRONMENT ANALYSIS USING PC1-PC4 AND KINSHIP
 Date run: 2026-12-21
 MTAs tested: 98
 Nominally significant interactions (P < 0.05): 43
-Significant interactions supported by >=2 GWAS models: 15
+Significant interactions supported by >=2 GWAS models: 24
 Interactions consistent with conditional neutrality: 40
 Strict environment-dependent reversals: 2
 Apparently stable loci: 2

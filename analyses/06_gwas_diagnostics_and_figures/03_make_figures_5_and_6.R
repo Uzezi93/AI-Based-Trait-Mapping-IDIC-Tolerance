@@ -149,8 +149,9 @@ read_identified <- function(path, trait, day, env) {
   pos_col <- first_matching(names(x), c("^position$", "marker_position"))
   effect_col <- first_matching(names(x), c("^mean_effect$", "^qtn_effect$"))
   lod_col <- first_matching(names(x), c("^mean_lod$", "^lod_score$"))
+  method_col <- first_matching(names(x), c("^methods?$"))
 
-  if (any(is.na(c(rs_col, chr_col, pos_col, effect_col)))) {
+  if (any(is.na(c(rs_col, chr_col, pos_col, effect_col, method_col)))) {
     stop("Could not identify required columns in: ", path)
   }
 
@@ -163,7 +164,9 @@ read_identified <- function(path, trait, day, env) {
     Pos = as.numeric(x[[pos_col]]),
     Effect = as.numeric(x[[effect_col]]),
     logP = if (is.na(lod_col)) NA_real_ else as.numeric(x[[lod_col]]),
-    Significant = TRUE
+    Significant = TRUE,
+    GWAS_models = x[[method_col]],
+    Number_of_models = lengths(strsplit(x[[method_col]], "[,;]"))
   ) %>%
     filter(!is.na(RS), !is.na(Chr), !is.na(Pos)) %>%
     distinct(Trait, Day, Env, RS, Chr, Pos, .keep_all = TRUE)

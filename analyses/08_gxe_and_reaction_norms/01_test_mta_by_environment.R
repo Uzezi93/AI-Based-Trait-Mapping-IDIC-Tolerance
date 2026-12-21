@@ -12,6 +12,9 @@ suppressPackageStartupMessages({
 
 options(stringsAsFactors = FALSE)
 
+script_file <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
+script_dir <- dirname(normalizePath(script_file))
+
 analysis_root <- Sys.getenv("IDIC_ANALYSIS_ROOT", unset = getwd())
 output_dir <- Sys.getenv("IDIC_GXE_OUTPUT_DIR", file.path(getwd(), "MTA_GxE_PC_kinship"))
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
@@ -24,17 +27,12 @@ pca_file <- file.path(
   analysis_root,
   "FVR_Rank_Normal_GWAS_Sensitivity/Day_15_Control/inputs/pca_PC1_PC4.csv"
 )
-mta_file <- file.path(
-  analysis_root,
-  "Figure_5_6_updated_data/Updated_identified_MTAs.csv"
-)
+mta_file <- Sys.getenv("IDIC_GXE_MTA_CSV", file.path(
+  script_dir, "../06_gwas_diagnostics_and_figures/results/Updated_identified_MTAs.csv"
+))
 phenotype_file <- file.path(
   analysis_root,
   "Figure_5_6_updated_data/Phenotypes_used_for_effect_standardization.csv"
-)
-multimodel_file <- file.path(
-  analysis_root,
-  "haplotype_analysis_pop_structure/LD_250kb_candidate_gene_search/all_selected_MTAs.csv"
 )
 
 normalize_id <- function(x) gsub("[^A-Za-z0-9]", "", x)
@@ -52,13 +50,11 @@ wald_summary <- function(estimate, variance) {
   )
 }
 
-script_file <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[1])
-source(file.path(dirname(normalizePath(script_file)), "fit_joint_kinship.R"))
+source(file.path(script_dir, "fit_joint_kinship.R"))
 message("Reading inputs...")
 geno <- read.csv(genotype_file, check.names = FALSE)
 mta <- read.csv(mta_file, check.names = FALSE)
 pheno <- read.csv(phenotype_file, check.names = FALSE)
-multi <- read.csv(multimodel_file, check.names = FALSE)
 pca <- read.csv(pca_file, skip = 1, check.names = FALSE)
 names(pca) <- c("IID_original", "PC1", "PC2", "PC3", "PC4")
 pca$IID <- normalize_id(pca$IID_original)
@@ -67,19 +63,19 @@ sample_ids <- normalize_id(names(geno)[-(1:3)])
 pheno$IID <- normalize_id(pheno$LineID)
 mta$RS <- as.character(mta$RS)
 geno[["rs#"]] <- as.character(geno[["rs#"]])
-multi$rs <- as.character(multi$rs)
+if (is.null(mta$Number_of_models) || anyNA(mta$Number_of_models)) {
+  stop("The final MTA table must contain a GWAS model count for each discovery.")
+}
+mta$Multi_model_supported <- mta$Number_of_models >= 2
 
-multi_lookup <- unique(multi[, c("rs", "method_count", "methods")])
-names(multi_lookup)[1] <- "RS"
-mta <- merge(mta, multi_lookup, by = "RS", all.x = TRUE, sort = FALSE)
-mta$Multi_model_supported <- !is.na(mta$method_count) & mta$method_count >= 2
-
-mta_tests <- aggregate(
-  Env ~ Trait + Day + RS + Chr + Pos + Multi_model_supported,
-  data = mta,
-  FUN = function(x) paste(sort(unique(x)), collapse = "; ")
-)
-names(mta_tests)[names(mta_tests) == "Env"] <- "Discovery_environment"
+mta_tests <- mta %>%
+  group_by(Trait, Day, RS, Chr, Pos) %>%
+  summarise(
+    Discovery_environment = paste(sort(unique(Env)), collapse = "; "),
+    Multi_model_supported = any(Multi_model_supported),
+    .groups = "drop"
+  ) %>%
+  as.data.frame()
 mta_tests <- mta_tests[order(mta_tests$Trait, mta_tests$Day, mta_tests$Chr, mta_tests$Pos), ]
 
 results <- vector("list", nrow(mta_tests))

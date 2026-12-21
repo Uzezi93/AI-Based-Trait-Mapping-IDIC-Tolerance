@@ -80,6 +80,43 @@ def check_carriers(workbook):
     check_csv("S9 carrier list", carriers, SUPPLEMENT / "S9_haplotype_carriers.csv")
 
 
+GWAS_TRAITS = {
+    "CV score": "CV",
+    "Rank-transformed FVR": "FVR",
+    "FVR (rank-transformed)": "FVR",
+    "Chlorophyll content": "CC",
+}
+
+
+def check_discovery_metadata(workbook):
+    path = DATA / "06_gwas_diagnostics_and_figures" / "results" / "Updated_identified_MTAs.csv"
+    with path.open(newline="") as stream:
+        discoveries = {
+            (row["Trait"], row["Day"], row["Env"], row["RS"]): row
+            for row in csv.DictReader(stream)
+        }
+
+    for sheet, indices in (
+        ("S4 Table", (0, 1, 2, 5, 3, 4, 8, 9)),
+        ("S19 Table", (4, 6, 7, 10, 11, 12, 13, 14)),
+    ):
+        seen = set()
+        for row in populated_rows(workbook[sheet], 4):
+            trait, day, env, rs, models, count, effect, lod = (row[i] for i in indices)
+            key = (GWAS_TRAITS[trait], str(day), env, str(rs))
+            discovery = discoveries[key]
+            if (
+                set(re.split(r"[,;] *", models)) != set(re.split(r"[,;] *", discovery["GWAS_models"]))
+                or not matches(count, discovery["Number_of_models"])
+                or not matches(effect, discovery["Effect"])
+                or not matches(lod, discovery["logP"])
+            ):
+                raise ValueError(f"{sheet} discovery metadata differ from the final GWAS for {key}.")
+            seen.add(key)
+        if sheet == "S4 Table" and seen != discoveries.keys():
+            raise ValueError("S4 does not cover all MTA discoveries.")
+
+
 def check_reaction_norms(workbook):
     folder = DATA / "08_gxe_and_reaction_norms" / "results"
     cases = [
@@ -93,9 +130,8 @@ def check_reaction_norms(workbook):
         rows = populated_rows(workbook[sheet], 4)
         if len(rows) != 2 * len(fits):
             raise ValueError(f"{sheet} does not have two endpoints per marker test.")
-        traits = {"CV score": "CV", "Rank-transformed FVR": "FVR", "Chlorophyll content": "CC"}
         for row in rows:
-            key = (str(row[0]), str(row[1])) if weighted else (traits[row[0]], str(row[1]), str(row[2]))
+            key = (str(row[0]), str(row[1])) if weighted else (GWAS_TRAITS[row[0]], str(row[1]), str(row[2]))
             fit = fits[key]
             environment = row[4] if weighted else row[5]
             prefix = "Control" if environment == "Control" else "Fe_deficiency"
@@ -105,8 +141,10 @@ def check_reaction_norms(workbook):
             observed = row[y_offset:y_offset+5] + row[interaction_offset:interaction_offset+5]
             if not all(matches(cell, value) for cell, value in zip(observed, values)):
                 raise ValueError(f"{sheet} differs from the joint model for {key}, {environment}.")
-            if not weighted and row[26] != fit["Evidence_class"]:
-                raise ValueError(f"{sheet} evidence class differs from the joint model for {key}.")
+            if not weighted:
+                support = "Yes" if fit["Multi_model_supported"] == "TRUE" else "No"
+                if row[15] != support or row[26] != fit["Evidence_class"]:
+                    raise ValueError(f"{sheet} support or evidence class differs for {key}.")
 
 
 def check_haplotype_bh(rows):
@@ -158,6 +196,7 @@ def check_workbook(source):
             for actual, expected in zip(actual_pairs, comparisons)
         ):
             raise ValueError("S21 contrasts differ from the primary haplotype model.")
+        check_discovery_metadata(workbook)
         check_reaction_norms(workbook)
         check_csv(
             "S22", populated_rows(workbook["S22 Table"], 4, columns=6),
