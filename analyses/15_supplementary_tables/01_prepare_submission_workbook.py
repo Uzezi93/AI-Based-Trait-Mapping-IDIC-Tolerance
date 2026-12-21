@@ -6,7 +6,7 @@ import csv
 import math
 import re
 import shutil
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -109,6 +109,20 @@ def check_reaction_norms(workbook):
                 raise ValueError(f"{sheet} evidence class differs from the joint model for {key}.")
 
 
+def check_haplotype_bh(rows):
+    """Independently verify the within-context BH-adjusted P values."""
+    by_context = defaultdict(list)
+    for row in rows:
+        by_context[row["context_ID"]].append(row)
+    for context, group in by_context.items():
+        ranked = sorted(group, key=lambda row: float(row["kinship_P"]))
+        adjusted = 1.0
+        for rank, row in reversed(list(enumerate(ranked, 1))):
+            adjusted = min(adjusted, float(row["kinship_P"]) * len(ranked) / rank)
+            if not matches(adjusted, row["kinship_BH_P"]):
+                raise ValueError(f"S21 P values do not match BH within {context}: {row['analysis_ID']}.")
+
+
 def check_workbook(source):
     workbook = load_workbook(source, read_only=True, data_only=True)
     try:
@@ -132,8 +146,10 @@ def check_workbook(source):
             columns=[0, 4, 6, 7, 8, 13, 9, 10, 11, 12, 14],
         )
         with (kinship / "haplotype_PC_kinship_tests.csv").open(newline="") as stream:
-            significant = {(row["analysis_ID"], row["context_ID"])
-                           for row in csv.DictReader(stream) if float(row["kinship_BH_P"]) < .05}
+            haplotype_tests = list(csv.DictReader(stream))
+        check_haplotype_bh(haplotype_tests)
+        significant = {(row["analysis_ID"], row["context_ID"]) for row in haplotype_tests
+                       if float(row["kinship_BH_P"]) < .05}
         with (kinship / "PC_kinship_Tukey_comparisons.csv").open(newline="") as stream:
             comparisons = [row for row in csv.reader(stream) if tuple(row[:2]) in significant]
         actual_pairs = populated_rows(workbook["S21 Table"], 146, columns=8)

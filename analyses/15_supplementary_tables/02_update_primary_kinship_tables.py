@@ -167,7 +167,7 @@ def update_gxe(tree, base, fits, weighted=False):
             update_cell(tree, f"AA{number}", fit["Evidence_class"])
 
 
-def update_haplotype_tests(tree, tests, comparisons):
+def update_haplotype_tests(tree, tests, comparisons, base):
     update_cell(tree, "A1", "S21 Table. Candidate-gene haplotype tests accounting for genomic kinship")
     update_cell(tree, "A2", "PC1–PC4 and kinship based on the 5,302 GWAS SNPs were included. Variance components were estimated by REML in the null model. Haplotype F tests use the fitted null covariance with BH correction within each trait, timepoint, and environment. Tukey comparisons are reported for BH-significant associations.")
     find_row(tree,2).set("ht","56")
@@ -176,11 +176,17 @@ def update_haplotype_tests(tree, tests, comparisons):
     fields = ["context_ID","analysis_ID","RAP_ID","n","retained_haplotypes",
               "null_genomic_variance_fraction","kinship_F","numerator_df","residual_df","kinship_P","kinship_BH_P"]
     header, template = find_row(tree,3),find_row(tree,4)
-    old_pair_title = next(int(x.get("r")) for x in tree.findall(f".//{NS}row") if int(x.get("r")) > 142 and x.find(f"{NS}c[@r='A{x.get('r')}']") is not None)
-    band, pair_head, pair_template = (find_row(tree,i) for i in (old_pair_title,old_pair_title+2,old_pair_title+3))
-    # Older workbook variants have a blank row between the band and table header.
-    if pair_head is None or len(pair_head) < 7:
-        pair_head, pair_template = find_row(tree,146),find_row(tree,147)
+    old_header, = [
+        i for i, row in enumerate(base.values, 1)
+        if i > 3 and "Contrast" in row
+    ]
+    old_pair_title = max(
+        i for i, row in enumerate(base.values, 1)
+        if 3 < i < old_header and row and row[0] is not None
+    )
+    band, pair_head, pair_template = (
+        find_row(tree, i) for i in (old_pair_title, old_header, old_header + 1)
+    )
     rows = [clone_row(header,3,headers)]
     for i,t in enumerate(tests.values(),4):
         rows.append(clone_row(template,i,[t[k] if j<3 else float(t[k]) for j,k in enumerate(fields)]))
@@ -215,12 +221,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("source","output","haplotype_results","distribution","gxe","weighted_gxe"):
         parser.add_argument(name,type=Path)
+    parser.add_argument("--haplotypes-only", action="store_true")
     args = parser.parse_args()
     h = args.haplotype_results
     test = {(x["context_ID"],x["analysis_ID"]):x for x in read_csv(h/"haplotype_PC_kinship_tests.csv")}
     means = {(x["context_ID"],x["analysis_ID"]):x for x in read_csv(h/"ALL_BH_significant_haplotypes_detailed.csv")}
-    model = read_csv(args.gxe/"MTA_GxE_PC_kinship_results.csv")
-    wmodel = read_csv(args.weighted_gxe/"Weighted_CV_PC_kinship_reaction_norm_model_results.csv")
     comparisons = read_csv(h/"PC_kinship_Tukey_comparisons.csv")
     input_json = args.distribution/"workbook_data.json"
     data = json.loads(input_json.read_text()) if input_json.exists() else None
@@ -230,10 +235,13 @@ def main():
     editors = {
         "S8 Table": lambda t: update_haplotype_summary(t,data,means,test),
         "S9 Table": lambda t: update_carriers(t,data,base["S9 Table"]),
-        "S15 Table": lambda t: update_gxe(t,base["S15 Table"], model),
-        "S16 Table": lambda t: update_gxe(t,base["S16 Table"], wmodel,weighted=True),
-        "S21 Table": lambda t: update_haplotype_tests(t,test,comparisons),
+        "S21 Table": lambda t: update_haplotype_tests(t,test,comparisons,base["S21 Table"]),
     }
+    if not args.haplotypes_only:
+        model = read_csv(args.gxe / "MTA_GxE_PC_kinship_results.csv")
+        weighted = read_csv(args.weighted_gxe / "Weighted_CV_PC_kinship_reaction_norm_model_results.csv")
+        editors["S15 Table"] = lambda t: update_gxe(t, base["S15 Table"], model)
+        editors["S16 Table"] = lambda t: update_gxe(t, base["S16 Table"], weighted, weighted=True)
     with ZipFile(args.source) as old:
         changes = {}
         for sheet, update in editors.items():

@@ -97,7 +97,10 @@ for (i in seq_len(nrow(tests))) {
 }
 
 result <- do.call(rbind, result)
-result$kinship_BH_P <- ave(result$kinship_P, result$context_ID, FUN = p.adjust, method = "BH")
+result$kinship_BH_P <- ave(
+  result$kinship_P, result$context_ID,
+  FUN = function(p_values) p.adjust(p_values, method = "BH")
+)
 write.csv(result, file.path(output_dir, "haplotype_PC_kinship_tests.csv"), row.names = FALSE)
 write.csv(do.call(rbind, pairwise), file.path(output_dir, "PC_kinship_Tukey_comparisons.csv"),
           row.names = FALSE)

@@ -51,14 +51,14 @@ The workflows use R, Python, PLINK 2.0, bcftools, SnpEff/SnpSift, and SLURM. Pac
 - GWAS, genomic heritability, G×E, temporal change, and haplotype analyses use the fixed 372-accession genotyped panel.
 - The primary GWAS uses 5,302 SNPs and PC1–PC4; final FVR GWAS uses the rank-based inverse-normal-transformed phenotype.
 - Candidate genes are identified within ±250 kb of MTAs supported by at least two models; genes within ±25 kb enter haplotype analysis.
-- Haplotype construction retains SnpEff HIGH- or MODERATE-impact variants. Association models adjust for PC1–PC4 and use BH correction across genes within each phenotype–timepoint–environment combination.
+- Haplotype construction retains SnpEff HIGH- or MODERATE-impact variants. Association models adjust for PC1–PC4 and genomic kinship and use BH correction across genes within each phenotype–timepoint–environment combination.
 - The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the primary PC and kinship tests and Tukey contrasts, and S22 identifies all 5,302 GWAS markers. IRRI selected the GWAS markers using its in-house pipeline. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.
 
 Full numerical reruns require the external source data described in `DATA_AVAILABILITY.md`.
 
 ## Favorable haplotypes and enrichment
 
-A haplotype qualifies when its PC-adjusted mean is significantly lower for CV
+A haplotype qualifies when its PC and kinship-adjusted mean is significantly lower for CV
 score or FVR, or higher for chlorophyll content, than at least one other
 haplotype in the same BH-significant gene context. Pairwise significance is
 based on the Tukey groups. All qualifying haplotypes are retained.
