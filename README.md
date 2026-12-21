@@ -5,7 +5,7 @@ This repository contains the final analysis scripts and audited supplementary ta
 ## Resubmission files
 
 - [Supplementary Tables S1–S22](supplementary_tables/Temporal_Mapping_IDIC_Supplementary_Table.xlsx)
-- [Revised Figures 5, 6, 8, and S9](Figures/Resubmission/)
+- [Revised Figures 5, 6, 8, S9, S31, and S32](Figures/Resubmission/)
 - [S9 carrier list](supplementary_tables/S9_haplotype_carriers.csv)
 
 The [numbered analyses](analyses/) correspond to the revised manuscript. The files originally published in [Scripts](Scripts/) and the top-level [Figures](Figures/) are earlier versions.
@@ -55,3 +55,19 @@ The workflows use R, Python, PLINK 2.0, bcftools, SnpEff/SnpSift, and SLURM. Pac
 - The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the kinship sensitivity results, and S22 identifies all 5,302 GWAS markers. The original marker-selection settings are pending provenance confirmation. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.
 
 Full numerical reruns require the external source data described in `DATA_AVAILABILITY.md`.
+
+## Favorable haplotypes and enrichment
+
+A haplotype qualifies when its PC-adjusted mean is significantly lower for CV
+score or FVR, or higher for chlorophyll content, than at least one other
+haplotype in the same BH-significant gene context. Pairwise significance is
+based on the Tukey groups. All qualifying haplotypes are retained.
+
+Use [10_tukey_supported_haplotypes.py](analyses/14_full_3k_distribution_and_gene_models/10_tukey_supported_haplotypes.py)
+with the detailed PC-adjusted haplotype table, all study-panel assignments,
+all complete 3K haplotype assignments, and
+[subpopulation panel sizes](analyses/14_full_3k_distribution_and_gene_models/results/subpopulation_panel_sizes.csv).
+The earlier scripts in workflow 14 produce intermediate allele-pattern
+assignments. Script 10 applies the final significance rule and corrects the
+one-sided enrichment tests across haplotypes and subpopulations within each
+gene context. Run script 05 on its output directory to regenerate the figures.

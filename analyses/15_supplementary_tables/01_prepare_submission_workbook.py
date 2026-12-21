@@ -4,6 +4,7 @@
 import argparse
 import csv
 import math
+import re
 import shutil
 from collections import Counter
 from pathlib import Path
@@ -53,14 +54,19 @@ def check_carriers(workbook):
     s9 = workbook["S9 Table"]
     if s9["J4"].value != S9_VARIANT_HEADER:
         raise ValueError(f"S9 J4 must read '{S9_VARIANT_HEADER}'.")
-    definitions = populated_rows(s9, 5, 14, 15)
-    carriers = populated_rows(s9, 18, columns=10)
-    ranks = populated_rows(workbook["S8 Table"], 4, columns=7)
-
-    s8_top = {(row[0], row[4], row[6].split()[0]) for row in ranks}
-    s9_top = {(row[0], row[4], row[6]) for row in definitions}
-    if s8_top != s9_top or len(definitions) != 10:
-        raise ValueError("S9 carrier definitions must match the ten top-ranked contexts in S8.")
+    carrier_header, = [i for i, row in enumerate(s9.values, 1)
+                       if len(row) >= 8 and row[0] == "Context" and row[7] == "Panel"]
+    definitions = populated_rows(s9, 5, carrier_header - 3, 15)
+    carriers = populated_rows(s9, carrier_header + 1, columns=10)
+    supported = {
+        (row[0], row[4], haplotype)
+        for row in populated_rows(workbook["S8 Table"], 4, columns=7)
+        for haplotype in re.findall(r"(H\d+) \(adjusted mean", row[6] or "")
+    }
+    if supported != {(row[0], row[4], row[6]) for row in definitions}:
+        raise ValueError("S9 carrier definitions must match the Tukey-supported haplotypes in S8.")
+    if len(definitions) != len(supported):
+        raise ValueError("S9 contains duplicate carrier definitions.")
 
     counts = Counter((row[0], row[4], row[6], row[7]) for row in carriers)
     for row in definitions:
@@ -133,4 +139,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

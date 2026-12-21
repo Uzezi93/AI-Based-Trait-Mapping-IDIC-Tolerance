@@ -49,7 +49,9 @@ make_context_label <- function(msu, haplotype, n) {
   paste0(msu, ": ", haplotype, " (n = ", n, ")")
 }
 
+all_distribution <- distribution
 distribution <- distribution %>%
+  filter(Panel == "Full 3K Rice Genome panel") %>%
   mutate(
     Subpopulation = factor(Subpopulation, levels = subpopulation_order),
     Trait = recode(
@@ -119,9 +121,9 @@ enrichment <- enrichment %>%
       NA_real_, log2(Observed_expected_ratio)
     ),
     Significance = case_when(
-      !is.na(P_adjusted_global) & P_adjusted_global < 0.001 ~ "***",
-      !is.na(P_adjusted_global) & P_adjusted_global < 0.01 ~ "**",
-      !is.na(P_adjusted_global) & P_adjusted_global < 0.05 ~ "*",
+      !is.na(P_adjusted_within_context) & P_adjusted_within_context < 0.001 ~ "***",
+      !is.na(P_adjusted_within_context) & P_adjusted_within_context < 0.01 ~ "**",
+      !is.na(P_adjusted_within_context) & P_adjusted_within_context < 0.05 ~ "*",
       TRUE ~ ""
     ),
     Count_label = ifelse(
@@ -170,12 +172,25 @@ save_plot <- function(plot, stem, width, height) {
 save_plot(
   distribution_plot,
   "full_3K_favorable_haplotype_distribution",
-  14, 10
+  13, 8
 )
 save_plot(
   enrichment_plot,
   "full_3K_favorable_haplotype_enrichment",
-  14, 8
+  14, 10
 )
+
+study_distribution <- all_distribution %>%
+  filter(Panel == "372-accession experimental subset") %>%
+  mutate(
+    Subpopulation = factor(ifelse(Subpopulation == "", NA, Subpopulation),
+                           levels = subpopulation_order),
+    Trait = recode(phenotyping_method, CV = "CV score", FVR = "FVR", CC = "Chlorophyll content"),
+    Day_condition = paste0(day_DAS, " DAS, ", environment),
+    Context = make_context_label(MSU_ID, study_haplotype, N_favorable_total),
+    Context = factor(Context, levels = rev(unique(Context)))
+  )
+save_plot(distribution_plot %+% study_distribution,
+          "study_panel_favorable_haplotype_distribution", 13, 8)
 
 cat("Plots saved to:", result_dir, "\n")
