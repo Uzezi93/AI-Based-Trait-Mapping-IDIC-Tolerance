@@ -728,6 +728,7 @@ plot_d_labels <- mcnemar_results %>%
     )
   )
 
+# Reserve space above the 0–1 CV score range for the counts and exact P values.
 panel_d <- ggplot(plot_d_data, aes(Treatment, CV_score, fill = Treatment)) +
   geom_boxplot(width = 0.62, outlier.shape = NA, alpha = 0.78) +
   geom_jitter(width = 0.12, size = 0.55, alpha = 0.18) +
@@ -735,19 +736,20 @@ panel_d <- ggplot(plot_d_data, aes(Treatment, CV_score, fill = Treatment)) +
   facet_wrap(~ Day, nrow = 1) +
   geom_text(
     data = plot_d_labels,
-    aes(x = 1.5, y = 1.08, label = P_label),
+    aes(x = 1.5, y = 1.24, label = P_label),
     inherit.aes = FALSE,
     size = 3.4
   ) +
   geom_text(
     data = plot_d_labels,
-    aes(x = 1.5, y = 0.96, label = Detail),
+    aes(x = 1.5, y = 1.11, label = Detail),
     inherit.aes = FALSE,
     size = 3.0,
     lineheight = 0.95
   ) +
   scale_fill_manual(values = c("Control" = "#00A087", "Fe-deficiency" = "#E64B35")) +
-  coord_cartesian(ylim = c(0, 1.14), clip = "off") +
+  scale_y_continuous(breaks = seq(0, 1, 0.25)) +
+  coord_cartesian(ylim = c(0, 1.31), clip = "off") +
   labs(x = NULL, y = "CV score") +
   theme_bw(base_size = 12) +
   theme(
