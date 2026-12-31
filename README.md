@@ -5,7 +5,7 @@ This repository contains the final analysis scripts and audited supplementary ta
 ## Resubmission files
 
 - [Supplementary Tables S1–S22](supplementary_tables/Temporal_Mapping_IDIC_Supplementary_Table.xlsx)
-- [Revised Figures 5, 6, 8, S9, S31, and S32](Figures/Resubmission/)
+- [Revised Figures 5, 6, 8, S2, S6, S9, S21–S22, and S25–S32](Figures/Resubmission/)
 - [S9 carrier list](supplementary_tables/S9_haplotype_carriers.csv)
 
 The [numbered analyses](analyses/) correspond to the revised manuscript. The files originally published in [Scripts](Scripts/) and the top-level [Figures](Figures/) are earlier versions.
@@ -21,11 +21,11 @@ This step verifies the curated workbook. The numbered analysis scripts generate 
 ## Analysis order
 
 1. `analyses/01_image_phenotyping/` — PlantCV classification, unweighted CV score, weighted CV score, and adjusted means.
-2. `analyses/02_phenotype_comparisons/` — paired phenotype distributions, threshold McNemar tests, correlations, and Fig. 2 assembly.
-3. `analyses/03_machine_learning/` — five-by-five nested cross-validation in the 377 accessions with complete measurements and chlorophyll-content prediction.
+2. `analyses/02_phenotype_comparisons/` — paired phenotype distributions, threshold McNemar tests, and correlations, including S6.
+3. `analyses/03_machine_learning/` — five-by-five nested cross-validation in the 377 accessions with complete measurements and chlorophyll-content prediction, and Figs. 2–3.
 4. `analyses/04_genotype_qc_and_pca/` — 3K panel filtering, GWAS input preparation, PCA, and accession crosswalks.
 5. `analyses/05_single_timepoint_gwas/` — primary five-model mrMLM analyses, rank-normalized FVR GWAS, and weighted-CV GWAS.
-6. `analyses/06_gwas_diagnostics_and_figures/` — Manhattan/Q–Q plots, FVR residual diagnostics, and Figs. 5–6.
+6. `analyses/06_gwas_diagnostics_and_figures/` — Manhattan/Q–Q plots, FVR residual diagnostics, and Fig. 5.
 7. `analyses/07_snp_heritability/` — SNP heritability using all 5,302 GWAS markers, population-structure sensitivity, and check-informed broad-sense heritability.
 8. `analyses/08_gxe_and_reaction_norms/` — Joint two-environment PC and kinship models, SNP-by-environment contrasts, and Figures 6, S21B, and S22.
 9. `analyses/09_temporal_change_gwas/` — unweighted and weighted CV change-score GWAS.
@@ -35,6 +35,21 @@ This step verifies the curated workbook. The numbered analysis scripts generate 
 13. `analyses/13_pc_adjusted_haplotypes/` — Primary PC and kinship haplotype tests, adjusted means, Tukey contrasts, and significant-context figures.
 14. `analyses/14_full_3k_distribution_and_gene_models/` — full-3K haplotype distribution, subpopulation enrichment, gene models, and Fig. 8.
 15. `analyses/15_supplementary_tables/` — verification and export of the audited S1–S22 supplementary workbook.
+
+For the submitted Fig. 2, use `03_machine_learning/01_run_nested_cv.R`.
+The earlier layout in `02_phenotype_comparisons/07_compose_figure_2.R` is for comparison.
+The nested analysis refits the models by default. Set `IDIC_REUSE_ML_RESULTS=1` only
+when the saved predictions and tuning files come from the same inputs and folds.
+
+The following commands reproduce S2 and S25 from the documented workflow and
+saved enrichment results. For S6, supply the plot-level phenotype file and the
+377-accession cohort file as the first two arguments.
+
+```sh
+Rscript analyses/01_image_phenotyping/04_plot_plantcv_workflow.R .
+Rscript analyses/02_phenotype_comparisons/06_weighted_unweighted_cv_correlations_377.R <phenotype.csv> <cohort.csv> .
+Rscript analyses/11_rice_gene_enrichment/01_single_timepoint_enrichment.R --plot-only analyses/11_rice_gene_enrichment/results/Rice_enrichment_all_S7_gene_sets.csv
+```
 
 The manuscript-to-code mapping is in `MANUSCRIPT_ANALYSIS_MANIFEST.tsv`. Input-path configuration is described in `PATH_CONFIGURATION.md`.
 
@@ -50,6 +65,7 @@ The workflows use R, Python, PLINK 2.0, bcftools, SnpEff/SnpSift, and SLURM. Pac
 - Machine-learning analyses use 377 accessions with complete measurements and keep every observation from the same accession in one cross-validation fold.
 - GWAS, genomic heritability, G×E, temporal change, and haplotype analyses use the fixed 372-accession genotyped panel.
 - The primary GWAS uses 5,302 SNPs and PC1–PC4; final FVR GWAS uses the rank-based inverse-normal-transformed phenotype.
+- Of 98 marker–trait associations (95 unique SNPs), 44 were supported by at least two models. Of 98 joint tests, 43 showed nominally significant interactions.
 - Candidate genes are identified within ±250 kb of MTAs supported by at least two models; genes within ±25 kb enter haplotype analysis.
 - Haplotype construction retains SnpEff HIGH- or MODERATE-impact variants. Association models adjust for PC1–PC4 and genomic kinship and use BH correction across genes within each phenotype–timepoint–environment combination.
 - The final workbook contains S1–S22 Tables. S19 gives candidate-gene contexts, S20 gives the check-informed broad-sense estimates, S21 contains the primary PC and kinship tests and Tukey contrasts, and S22 identifies all 5,302 GWAS markers. IRRI selected the GWAS markers using its in-house pipeline. The separate PCA reconstruction scripts do not document the selection of the original GWAS panel.

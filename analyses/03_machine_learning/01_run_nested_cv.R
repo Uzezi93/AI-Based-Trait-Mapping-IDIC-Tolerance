@@ -15,19 +15,21 @@ if (requireNamespace("foreach", quietly = TRUE)) {
   foreach::registerDoSEQ()
 }
 
-output_dir <- paste0(
+output_dir <- Sys.getenv("IDIC_ML_OUTPUT_DIR", unset = paste0(
   "~/Documents/Paper_Submissions/Plant_genome_figures/",
   "Plant_Phenome_Revision/ML classification/Final_377_Nested_CV"
-)
+))
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
-phenotype_file <- paste0(
+phenotype_file <- Sys.getenv("IDIC_PHENOTYPE_FILE", unset = paste0(
   "~/Documents/Paper_Submissions/Plant_genome_figures/",
   "Plant_Phenome_Revision/Weighted CV Score Adjusted Means and LSD/",
   "idc_scores_with_weighted_cv_scores.csv"
-)
-subpopulation_file <-
+))
+subpopulation_file <- Sys.getenv(
+  "IDIC_SUBPOPULATION_FILE",
   "~/Downloads/snp3kvars-LOC_OS03G23900-8607081988673284335.csv"
+)
 
 checks <- c("Anjali", "BPT5204", "IR64", "MTU1010", "Swarna", "Vandana")
 fvr_columns <- c(paste0("CTRL_IDIC_", 1:3), paste0("TRTD_IDIC_", 1:3))
@@ -197,7 +199,9 @@ class_number <- as.integer(model_data$FVR_class) - 1
 outer_folds <- make_group_folds(model_data$ENTRY_NO, 5, 123)
 previous_prediction_file <- file.path(output_dir, "nested_CV_predictions.csv")
 previous_tuning_file <- file.path(output_dir, "nested_CV_tuning.csv")
-reuse_non_xgb <- file.exists(previous_prediction_file) &&
+# Reuse predictions only when explicitly rebuilding plots from the same folds.
+reuse_non_xgb <- identical(Sys.getenv("IDIC_REUSE_ML_RESULTS"), "1") &&
+  file.exists(previous_prediction_file) &&
   file.exists(previous_tuning_file)
 if (reuse_non_xgb) {
   previous_predictions <- read_csv(previous_prediction_file, show_col_types = FALSE)

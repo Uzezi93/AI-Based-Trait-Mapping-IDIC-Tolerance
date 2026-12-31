@@ -535,21 +535,7 @@ cat("\nAll requested GWAS runs have finished.\n")
 cat("Output folder:\n", output_folder, "\n")
 
 #-----------------------------------------------------------------------------
-# Check for overlap in gwas hits between gwas with weighted CV score and unweighted CV score
 
-
-unw_cv_day15_crtl <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_15_Data/Day_15_Data/Control/Day_15_Control_CV_Adjusted/GWAS_results/Identified_MTAs.csv")
-
-unw_cv_day15_trtd <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_15_Data/Day_15_Data/Treatment/Day_15_Treatment_CV_Adjusted/new_results/1_Final result.csv")
-
-unw_cv_day28_ctrl <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_28_Data_Corrected 2/Control/Day_28_Control_CV_Adjusted/Haplopheno/GWAS_results/Identified_MTAs.csv")
-
-unw_cv_day28_trtd <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_28_Data_Corrected 2/Treatment/Day_28_Treatment_CV_Adjusted/identified_MTAs.csv")
-
-unw_cv_day45_ctrl <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_45_Data/Day_45_Data/Control/Day_45_Control_CV_Adjusted/GWAS_results/Identified_MTAs.csv")
-
-umw_cv_day45_trtd <- read.csv("~/OneDrive - University of Massachusetts Boston/IRRI_South_Asia/Day_45_Data/Day_45_Data/Treatment/Day_45_Treatment_CV_Adjusted/new_results/Identified_MTAs.csv")
-
-# Load weighted cv GWAS identified MTAs
-
-source(file.path(output_folder, "analyze_weighted_cv_mta_overlaps.R"))
+# The joint analysis uses the combined weighted and unweighted GWAS tables.
+# Run analyses/08_gxe_and_reaction_norms/03_weighted_cv_reaction_norms.R
+# to generate S21 and the exact marker overlaps for S14.

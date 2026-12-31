@@ -51,6 +51,11 @@ if (length(attr(G_all, "marker_ids")) != 5302L) {
 }
 
 
+# R can turn hyphens in marker-file column names into periods. Apply the
+# same convention to the GRM, PCA and phenotype IDs before matching.
+rownames(G_all) <- colnames(G_all) <- gsub("\\.", "-", rownames(G_all))
+stopifnot(nrow(G_all) == 372L, !anyDuplicated(rownames(G_all)))
+
 ## Read the first four PCs
 read_pcs <- function(file_name) {
   pcs <- fread(file_name, skip = 1, data.table = FALSE)
@@ -237,8 +242,8 @@ for (i in seq_len(nrow(input_files))) {
   data <- data[complete.cases(data), ]
   data <- data[!duplicated(data$id), ]
 
-  if (!all(data$id %in% rownames(G_all))) {
-    stop("Some accessions are missing from the relationship matrix.")
+  if (nrow(data) != 372L || !setequal(data$id, rownames(G_all))) {
+    stop("The phenotype, PC and GRM inputs must match the same 372 accessions.")
   }
 
   G <- G_all[data$id, data$id, drop = FALSE]
@@ -353,7 +358,7 @@ heritability_plot <- ggplot(
 ggsave(
   file.path(
     analysis_folder,
-    "SNP_heritability_PC_adjusted_vs_unadjusted_profile_CI.png"
+    "S9_Fig.png"
   ),
   heritability_plot,
   width = 12,
@@ -365,7 +370,7 @@ ggsave(
 ggsave(
   file.path(
     analysis_folder,
-    "SNP_heritability_PC_adjusted_vs_unadjusted_profile_CI.pdf"
+    "S9_Fig.pdf"
   ),
   heritability_plot,
   width = 12,

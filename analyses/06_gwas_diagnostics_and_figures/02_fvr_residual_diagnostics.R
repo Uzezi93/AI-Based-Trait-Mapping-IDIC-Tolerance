@@ -3,7 +3,7 @@
 # FVR distribution and null-model residual diagnostics.
 # This figure shows how the rank-based inverse-normal transformation changes
 # the adjusted FVR phenotype and the residuals used to assess the linear-model
-# assumption for the FVR GWAS sensitivity analysis.
+# assumption for the rank-normalized FVR GWAS.
 
 suppressPackageStartupMessages({
   library(ggplot2)
@@ -152,8 +152,8 @@ combined <- distribution_plot / qq_plot +
   plot_layout(guides = "keep") &
   theme(legend.position = "bottom")
 
-png_file <- file.path(analysis_dir, "FVR_distribution_and_residual_diagnostics.png")
-pdf_file <- file.path(analysis_dir, "FVR_distribution_and_residual_diagnostics.pdf")
+png_file <- file.path(analysis_dir, "S4_Fig_FVR_distribution_and_residual_diagnostics.png")
+pdf_file <- file.path(analysis_dir, "S4_Fig_FVR_distribution_and_residual_diagnostics.pdf")
 
 ggsave(png_file, combined, width = 12, height = 11, dpi = 400, bg = "white")
 ggsave(pdf_file, combined, width = 12, height = 11, bg = "white")

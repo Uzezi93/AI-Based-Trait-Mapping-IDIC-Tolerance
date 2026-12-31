@@ -417,20 +417,20 @@ write_csv(
 )
 
 ggsave(
-  file.path(output_dir, "S3_Fig_CV_chlorophyll_correlations.png"),
+  file.path(output_dir, "S7_Fig_CV_chlorophyll_correlations.png"),
   s3_figure, width = 8.1, height = 6, dpi = 300, bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S3_Fig_CV_chlorophyll_correlations.tiff"),
+  file.path(output_dir, "S7_Fig_CV_chlorophyll_correlations.tiff"),
   s3_figure, width = 8.1, height = 6, dpi = 300,
   compression = "lzw", bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S4_Fig_weighted_CV_chlorophyll_correlations.png"),
+  file.path(output_dir, "S8_Fig_weighted_CV_chlorophyll_correlations.png"),
   s4_figure, width = 8.1, height = 6, dpi = 300, bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S4_Fig_weighted_CV_chlorophyll_correlations.tiff"),
+  file.path(output_dir, "S8_Fig_weighted_CV_chlorophyll_correlations.tiff"),
   s4_figure, width = 8.1, height = 6, dpi = 300,
   compression = "lzw", bg = "white"
 )
@@ -524,7 +524,7 @@ weighted_figure <- plot_grid(
 )
 
 ggsave(
-  file.path(output_dir, "S5_Fig_chlorophyll_prediction.png"),
+  file.path(output_dir, "Combined_chlorophyll_prediction.png"),
   figure, width = 11, height = 9, dpi = 300, bg = "white"
 )
 ggsave(
@@ -537,16 +537,16 @@ ggsave(
   compression = "lzw", bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S5_Fig_weighted_chlorophyll_prediction.png"),
+  file.path(output_dir, "S3_Fig_weighted_chlorophyll_prediction.png"),
   weighted_figure, width = 10, height = 5, dpi = 300, bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S5_Fig_weighted_chlorophyll_prediction.tiff"),
+  file.path(output_dir, "S3_Fig_weighted_chlorophyll_prediction.tiff"),
   weighted_figure, width = 10, height = 5, dpi = 300,
   compression = "lzw", bg = "white"
 )
 ggsave(
-  file.path(output_dir, "S5_Fig_chlorophyll_prediction.tiff"),
+  file.path(output_dir, "Combined_chlorophyll_prediction.tiff"),
   figure, width = 11, height = 9, dpi = 300, compression = "lzw", bg = "white"
 )
 

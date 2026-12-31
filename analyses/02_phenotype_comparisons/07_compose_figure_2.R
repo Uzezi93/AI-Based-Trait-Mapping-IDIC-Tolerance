@@ -227,13 +227,14 @@ panel_d <- ggplot(
     axis.text.x = element_text(size = 9)
   )
 
-# Assemble the main figure as a true 2 x 2 layout
+# Earlier layout for comparison. The submission figure comes from
+# analyses/03_machine_learning/01_run_nested_cv.R.
 combined <- (panel_a | panel_b) / (panel_c | panel_d) +
   plot_annotation(tag_levels = "A") &
   theme(plot.tag = element_text(face = "bold", size = 18))
 
 ggsave(
-  file.path(base, "Fig_2_timepoint_matched_McNemar.png"),
+  file.path(base, "Comparison_timepoint_matched_McNemar.png"),
   combined,
   width = 13,
   height = 10,
@@ -241,7 +242,7 @@ ggsave(
   bg = "white"
 )
 ggsave(
-  file.path(base, "Fig_2_timepoint_matched_McNemar.tiff"),
+  file.path(base, "Comparison_timepoint_matched_McNemar.tiff"),
   combined,
   width = 13,
   height = 10,
@@ -250,4 +251,4 @@ ggsave(
   bg = "white"
 )
 
-message("Saved updated 2 x 2 Fig. 2 to: ", base)
+message("Saved comparison layout to: ", base)

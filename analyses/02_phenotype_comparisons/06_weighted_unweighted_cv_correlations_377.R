@@ -1,7 +1,16 @@
 suppressPackageStartupMessages(library(tidyverse))
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) != 0L && length(args) != 3L) {
+  stop("Usage: Rscript 06_weighted_unweighted_cv_correlations_377.R <phenotype CSV> <cohort CSV> <output directory>")
+}
 input_file <- "~/Documents/Paper_Submissions/Plant_genome_figures/Plant_Phenome_Revision/Weighted CV Score Adjusted Means and LSD/idc_scores_with_weighted_cv_scores.csv"
 common_file <- "~/Documents/Paper_Submissions/Plant_genome_figures/Plant_Phenome_Revision/Figure_4_Trait_Distributions/Fig_4_common_complete_accession_cohort.csv"
 out_dir <- "~/Documents/Paper_Submissions/Plant_genome_figures/Plant_Phenome_Revision/Phenotypic_Analyses_Common_Cohort/Weighted_Unweighted_CV"
+if (length(args)) {
+  input_file <- args[1]
+  common_file <- args[2]
+  out_dir <- args[3]
+}
 dir.create(out_dir, recursive=TRUE, showWarnings=FALSE)
 common_ids <- read_csv(common_file, show_col_types=FALSE) %>% transmute(ENTRY_NO=as.character(ENTRY_NO)) %>% pull()
 d <- read.csv(input_file, check.names=FALSE) %>% mutate(ENTRY_NO=as.character(ENTRY_NO)) %>% filter(ENTRY_NO %in% common_ids)
@@ -40,7 +49,7 @@ p <- ggplot(long,aes(CV,Weighted_CV,color=Environment))+
     size = 3.2,
     fontface = 'bold',
     fill = scales::alpha('white', 0.82),
-    label.size = 0,
+    linewidth = 0,
     show.legend = FALSE
   )+
   facet_wrap(~Day,nrow=1)+
@@ -49,6 +58,8 @@ p <- ggplot(long,aes(CV,Weighted_CV,color=Environment))+
   labs(x='Chlorotic canopy proportion',y='Weighted chlorosis severity score')+
   theme_classic(base_size=12)+
   theme(strip.text=element_text(face='bold'),legend.position='bottom')
-ggsave(file.path(out_dir,'weighted_unweighted_common_377.png'),p,width=11,height=4,dpi=300,bg='white')
-ggsave(file.path(out_dir,'weighted_unweighted_common_377.tiff'),p,width=11,height=4,dpi=300,compression='lzw',bg='white')
+ggsave(file.path(out_dir,'S6_Fig.png'),p,width=11,height=4,dpi=300,bg='white')
+ggsave(file.path(out_dir,'S6_Fig.tiff'),p,width=11,height=4,dpi=300,compression='lzw',bg='white')
+ggsave(file.path(out_dir, "S6_Fig.pdf"), p, width = 11, height = 4, bg = "white")
+stopifnot(nrow(results) == 6L, all(results$n == 377L))
 print(results)

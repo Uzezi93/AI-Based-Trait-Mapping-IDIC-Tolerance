@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 
-# Recreate S7-S14 in the same format as the original mrMLM output figures:
+# Recreate S10-S17 in the same format as the original mrMLM output figures:
 # one row per environment, with the mrMLM-package Manhattan plot on the left
 # and its corresponding Q-Q plot on the right.
 
@@ -20,7 +20,7 @@ primary_root <- file.path(analysis_root, "GWAS_372_No_Manual_Imputation")
 fvr_root <- file.path(analysis_root, "FVR_Rank_Normal_GWAS_Sensitivity")
 
 manifest <- data.frame(
-  figure = c("S7", "S8", "S9", "S10", "S11", "S12", "S13", "S14"),
+  figure = paste0("S", 10:17),
   trait = c(rep("CV score", 3), rep("Rank-transformed FVR", 3), rep("Chlorophyll content", 2)),
   day = c(15, 28, 45, 15, 28, 45, 28, 45),
   control_dir = c(
@@ -150,7 +150,7 @@ write.csv(do.call(rbind, output_rows),
           file.path(output_dir, "Primary_GWAS_Manhattan_QQ_manifest.csv"), row.names = FALSE)
 writeLines(c(
   "Primary GWAS Manhattan and Q-Q figures", "",
-  "S7-S14 use the original mrMLM-package figure style.",
+  "S10-S17 use the original mrMLM-package figure style.",
   "Each figure has a Control row and a Fe-deficiency row.",
   "Within each row, the mrMLM Manhattan plot is on the left and its corresponding Q-Q plot is on the right.",
   "The plots were regenerated directly from the saved 5,302-marker mrMLM intermediate and final result files.",

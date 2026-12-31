@@ -17,9 +17,9 @@ is_weighted <- analysis_mode %in% c("weighted", "severity_weighted")
 score_label <- if (is_weighted) "weighted CV score" else "CV score"
 run_prefix <- if (is_weighted) "Weighted_CV_change" else "CV_change"
 figure_stem <- if (is_weighted) {
-  "S31_Temporal_weighted_CV_change_analysis"
+  "S24_Temporal_weighted_CV_change_analysis"
 } else {
-  "S30_Temporal_CV_change_analysis"
+  "S23_Temporal_CV_change_analysis"
 }
 
 if (is.na(parallel::detectCores())) {

@@ -1,20 +1,27 @@
 #!/usr/bin/env Rscript
 
-# Gene enrichment of the S7 candidate-gene sets in rice
+# Gene enrichment of the S5 candidate-gene sets in rice
 # Candidate genes are within +/-250 kb of MTAs supported by >=2 GWAS models.
 
 suppressPackageStartupMessages({
-  library(gprofiler2)
   library(tidyverse)
   library(patchwork)
-  library(ComplexHeatmap)
-  library(circlize)
   library(grid)
 })
 
 script_arg <- commandArgs(trailingOnly = FALSE)
 script_file <- sub("^--file=", "", script_arg[grep("^--file=", script_arg)])
 script_dir <- if (length(script_file) == 1) dirname(normalizePath(script_file)) else getwd()
+
+args <- commandArgs(trailingOnly = TRUE)
+if (length(args) == 2L && args[1] == "--plot-only") {
+  source(file.path(script_dir, "04_plot_enrichment.R"))
+  plot_enrichment(readr::read_csv(args[2], show_col_types = FALSE), getwd())
+  quit(save = "no")
+}
+library(gprofiler2)
+library(ComplexHeatmap)
+library(circlize)
 
 input_file <- file.path(script_dir, "S7_gene_sets_long.csv")
 output_dir <- file.path(script_dir, "results")
@@ -47,7 +54,7 @@ gene_set_order <- c(
 
 missing_sets <- setdiff(gene_set_order, unique(genes_long$gene_set))
 if (length(missing_sets) > 0) {
-  stop("These expected S7 gene sets are missing: ", paste(missing_sets, collapse = ", "))
+  stop("These expected S5 gene sets are missing: ", paste(missing_sets, collapse = ", "))
 }
 
 genes_long <- genes_long %>%
@@ -162,102 +169,10 @@ term_summary <- tibble(gene_set = gene_set_order) %>%
 
 readr::write_csv(term_summary, file.path(output_dir, "significant_term_counts_by_set.csv"))
 
-pretty_set_names <- c(
-  Day15_Control = "15 DAS, Control",
-  Day15_Fe_deficiency = "15 DAS, Fe-deficiency",
-  Day28_Control = "28 DAS, Control",
-  Day28_Fe_deficiency = "28 DAS, Fe-deficiency",
-  Day45_Control = "45 DAS, Control",
-  Day45_Fe_deficiency = "45 DAS, Fe-deficiency"
-)
+source(file.path(script_dir, "04_plot_enrichment.R"))
+plot_enrichment(all_results, output_dir)
 
-maximum_intersection_size <- if (nrow(all_results) == 0) 1 else max(all_results$intersection_size)
-
-make_enrichment_plot <- function(result, set_name, top_n = 10) {
-  title_text <- unname(pretty_set_names[set_name])
-
-  if (nrow(result) == 0) {
-    return(
-      ggplot() +
-        annotate("text", x = 0.5, y = 0.5,
-                 label = "No significant GO or KEGG terms",
-                 size = 4.5) +
-        xlim(0, 1) + ylim(0, 1) +
-        labs(title = title_text) +
-        theme_void(base_size = 13) +
-        theme(plot.title = element_text(face = "bold", hjust = 0.5))
-    )
-  }
-
-  plot_data <- result %>%
-    arrange(p_value, desc(intersection_size)) %>%
-    slice_head(n = top_n) %>%
-    mutate(
-      term_label = str_wrap(term_name, width = 43),
-      term_label = factor(term_label, levels = rev(unique(term_label))),
-      minus_log10_adjusted_p = -log10(p_value)
-    )
-
-  ggplot(
-    plot_data,
-    aes(
-      x = minus_log10_adjusted_p,
-      y = term_label,
-      size = intersection_size,
-      color = source
-    )
-  ) +
-    geom_point(alpha = 0.85) +
-    scale_color_manual(
-      values = c("GO:BP" = "#1b9e77", "GO:MF" = "#7570b3",
-                 "GO:CC" = "#d95f02", "KEGG" = "#e7298a"),
-      limits = c("GO:BP", "GO:MF", "GO:CC", "KEGG"),
-      drop = FALSE
-    ) +
-    scale_size_continuous(
-      range = c(2.5, 8),
-      limits = c(1, maximum_intersection_size),
-      breaks = c(2, 4, 8, 16)
-    ) +
-    labs(
-      title = title_text,
-      x = expression(-log[10]("g:SCS-adjusted " * italic(P))),
-      y = NULL,
-      color = "Source",
-      size = "Genes"
-    ) +
-    theme_bw(base_size = 12) +
-    theme(
-      plot.title = element_text(face = "bold", hjust = 0.5, size = 14),
-      axis.text.y = element_text(size = 9),
-      legend.position = "bottom",
-      panel.grid.minor = element_blank()
-    )
-}
-
-plots <- purrr::imap(enrichment_results, make_enrichment_plot)
-combined_plot <- wrap_plots(plots, ncol = 2, guides = "collect") +
-  plot_annotation(
-    title = "Functional enrichment of rice candidate-gene sets",
-    subtitle = "Top significant GO and KEGG terms; g:SCS-adjusted P < 0.05"
-  ) &
-  theme(legend.position = "bottom")
-
-ggsave(
-  file.path(output_dir, "Rice_enrichment_all_panels.png"),
-  combined_plot, width = 16, height = 20, dpi = 300, bg = "white"
-)
-ggsave(
-  file.path(output_dir, "Rice_enrichment_all_panels.pdf"),
-  combined_plot, width = 16, height = 20, device = "pdf"
-)
-ggsave(
-  file.path(output_dir, "Rice_enrichment_all_panels.tiff"),
-  combined_plot, width = 16, height = 20, dpi = 300,
-  compression = "lzw", bg = "white"
-)
-
-# Gene overlap among the same six S7 sets.
+# Gene overlap among the same six S5 sets.
 combination_matrix <- make_comb_mat(gene_sets)
 upset_plot <- UpSet(
   combination_matrix,
@@ -265,7 +180,7 @@ upset_plot <- UpSet(
   comb_order = order(comb_size(combination_matrix), decreasing = TRUE),
   top_annotation = upset_top_annotation(combination_matrix, add_numbers = TRUE),
   right_annotation = upset_right_annotation(combination_matrix, add_numbers = TRUE),
-  column_title = "Overlap among S7 rice candidate-gene sets"
+  column_title = "Overlap among S5 rice candidate-gene sets"
 )
 
 save_upset <- function(filename, device = c("png", "pdf", "tiff")) {
@@ -278,12 +193,12 @@ save_upset <- function(filename, device = c("png", "pdf", "tiff")) {
   dev.off()
 }
 
-save_upset(file.path(output_dir, "S7_gene_set_overlap_UpSet.png"), "png")
-save_upset(file.path(output_dir, "S7_gene_set_overlap_UpSet.pdf"), "pdf")
-save_upset(file.path(output_dir, "S7_gene_set_overlap_UpSet.tiff"), "tiff")
+save_upset(file.path(output_dir, "Gene_set_overlap_UpSet.png"), "png")
+save_upset(file.path(output_dir, "Gene_set_overlap_UpSet.pdf"), "pdf")
+save_upset(file.path(output_dir, "Gene_set_overlap_UpSet.tiff"), "tiff")
 
 summary_lines <- c(
-  "Rice enrichment analysis of S7 candidate-gene sets",
+  "Rice enrichment analysis of S5 candidate-gene sets",
   paste0("Organism code: ", rice_organism, " (Oryza sativa Japonica Group)"),
   paste0("Sources: ", paste(sources_to_test, collapse = ", ")),
   "Multiple-testing correction: g:SCS",

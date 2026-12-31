@@ -189,7 +189,7 @@ if (nrow(results) > 0) {
     )
 
   ggsave(
-    file.path(output_dir, "Temporal_change_rice_enrichment_unweighted.png"),
+    file.path(output_dir, "S26_Fig_Temporal_change_rice_enrichment_unweighted.png"),
     enrichment_plot, width = 14, height = 4 + 3 * ceiling(n_distinct(plot_data$display_set) / 2),
     dpi = 300, bg = "white", limitsize = FALSE
   )
